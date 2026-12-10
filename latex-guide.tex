@@ -1,0 +1,374 @@
+% =====================================================================
+%  LaTeX Guide for the Special Project Report — 05696704 Advanced Project
+%  Compile this file like main.tex. Every example shows the CODE, then the RESULT.
+% =====================================================================
+\documentclass{specialproject}
+\usepackage{mwe}   % provides example-image-a, example-image-b (placeholders)
+
+\lstdefinestyle{latexsrc}{language=[LaTeX]TeX, numbers=none, backgroundcolor=\color{gray!8}}
+\newcommand{\result}{\par\noindent\textbf{Result:}\par}
+
+\begin{document}
+\pagenumbering{arabic}
+\begin{center}
+  {\LARGE\bfseries LaTeX Guide for the Special Project Report\par}
+  \vspace{0.5em}
+  05696704 Advanced Project
+\end{center}
+\tableofcontents
+
+% ---------------------------------------------------------------------
+\chapter{How the Template Works}
+
+\section{Files}
+\begin{itemize}
+  \item \texttt{main.tex} --- title, members, advisor; it \verb|\input|s every chapter.
+  \item \texttt{chapters/ch1-introduction.tex} \ldots{} \texttt{ch5-conclusion.tex} --- one file per chapter.
+        Each member can edit a different file, so Git merges rarely conflict.
+  \item \texttt{references.bib} --- every reference, in BibTeX format.
+  \item \texttt{figures/} --- images (PDF or PNG; JPG for photos).
+  \item \texttt{specialproject.cls} --- the page layout. Change it only if you must.
+\end{itemize}
+
+\section{Compiling}
+\begin{description}
+  \item[Overleaf] Upload the folder as a zip. Press \emph{Recompile}. Free plan: one collaborator per project.
+  \item[VS Code / Antigravity] Install TeX Live (MacTeX on macOS) and the
+        \emph{LaTeX Workshop} extension. Open the folder; saving \texttt{main.tex} builds the PDF.
+  \item[Terminal] \texttt{latexmk -pdf main.tex} (runs pdfLaTeX and BibTeX as many times as needed).
+\end{description}
+LaTeX needs several passes: the first writes labels and citations, the next fills them in.
+\texttt{??} in the PDF means a pass is missing or a label is misspelled.
+
+% ---------------------------------------------------------------------
+\chapter{Text}
+
+\section{Sections and Paragraphs}
+\begin{lstlisting}[style=latexsrc]
+\chapter{Methodology}        % 1, 2, 3 ...
+\section{Dataset}            % 3.1
+\subsection{Preprocessing}   % 3.1.1
+A blank line starts a new paragraph.
+\end{lstlisting}
+Do not go deeper than \verb|\subsection|. If you need more levels, split the section.
+
+\section{Formatting}
+\begin{lstlisting}[style=latexsrc]
+\emph{emphasis}, \textbf{bold}, \texttt{code}, ``quotes'',
+50\% accuracy, R\&D, en--dash for ranges 3--5, em---dash.
+\end{lstlisting}
+\result \emph{emphasis}, \textbf{bold}, \texttt{code}, ``quotes'', 50\% accuracy, R\&D, en--dash for ranges 3--5, em---dash.
+
+Special characters that need a backslash: \verb|\% \& \$ \# \_ \{ \}|.
+
+\section{Lists}
+\begin{lstlisting}[style=latexsrc]
+\begin{enumerate}
+  \item First objective
+  \item Second objective
+\end{enumerate}
+\end{lstlisting}
+\result
+\begin{enumerate}
+  \item First objective
+  \item Second objective
+\end{enumerate}
+Use \texttt{itemize} for bullets and \texttt{description} for terms with explanations.
+
+\section{Footnotes and Links}
+\begin{lstlisting}[style=latexsrc]
+Colab\footnote{\url{https://colab.research.google.com}} provides a free GPU.
+\end{lstlisting}
+\result Colab\footnote{\url{https://colab.research.google.com}} provides a free GPU.
+
+% ---------------------------------------------------------------------
+\chapter{Equations}
+
+\section{Inline and Display}
+\begin{lstlisting}[style=latexsrc]
+The loss $L$ decreases as $n \to \infty$.
+\begin{equation}
+  \text{F1} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}
+                   {\text{Precision} + \text{Recall}}
+  \label{eq:f1}
+\end{equation}
+\Cref{eq:f1} defines the F1-score.
+\end{lstlisting}
+\result The loss $L$ decreases as $n \to \infty$.
+\begin{equation}
+  \text{F1} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+  \label{eq:f1}
+\end{equation}
+\Cref{eq:f1} defines the F1-score.
+
+\section{Multi-line Equations}
+\begin{lstlisting}[style=latexsrc]
+\begin{align}
+  \hat{y} &= \sigma(\mathbf{w}^\top \mathbf{x} + b) \label{eq:logit}\\
+  L(\mathbf{w}) &= -\frac{1}{N}\sum_{i=1}^{N}
+     \bigl[y_i \log \hat{y}_i + (1-y_i)\log(1-\hat{y}_i)\bigr]
+\end{align}
+\end{lstlisting}
+\result
+\begin{align}
+  \hat{y} &= \sigma(\mathbf{w}^\top \mathbf{x} + b) \label{eq:logit}\\
+  L(\mathbf{w}) &= -\frac{1}{N}\sum_{i=1}^{N}\bigl[y_i \log \hat{y}_i + (1-y_i)\log(1-\hat{y}_i)\bigr]
+\end{align}
+\texttt{\&} aligns the lines; \verb|\\| ends a line. Use \texttt{align*} for no numbers.
+
+\section{Common Symbols}
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+  \toprule
+  Code & Result & Code & Result \\
+  \midrule
+  \verb|x_i^2| & $x_i^2$ & \verb|\sqrt{x}| & $\sqrt{x}$ \\
+  \verb|\alpha, \beta, \theta| & $\alpha, \beta, \theta$ & \verb|\sum_{i=1}^{N}| & $\sum_{i=1}^{N}$ \\
+  \verb|\mathbf{X}| & $\mathbf{X}$ & \verb|\mathbb{R}^{d}| & $\mathbb{R}^{d}$ \\
+  \verb|\le, \ge, \ne, \approx| & $\le, \ge, \ne, \approx$ & \verb|\arg\max_{c}| & $\arg\max_{c}$ \\
+  \verb|\mathcal{N}(\mu,\sigma^2)| & $\mathcal{N}(\mu,\sigma^2)$ & \verb|\lVert x \rVert_2| & $\lVert x \rVert_2$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Matrices}
+\begin{lstlisting}[style=latexsrc]
+\[ \text{CM} = \begin{bmatrix} TP & FN \\ FP & TN \end{bmatrix} \]
+\end{lstlisting}
+\result \[ \text{CM} = \begin{bmatrix} TP & FN \\ FP & TN \end{bmatrix} \]
+
+\section{Numbers and Units}
+\begin{lstlisting}[style=latexsrc]
+\SI{224}{px}, \SI{12.5}{\milli\second}, \num{50000} images, \SI{95.3}{\percent}
+\end{lstlisting}
+\result \SI{224}{px}, \SI{12.5}{\milli\second}, \num{50000} images, \SI{95.3}{\percent}
+
+% ---------------------------------------------------------------------
+\chapter{Figures}
+
+\section{One Figure}
+\begin{lstlisting}[style=latexsrc]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/pipeline.pdf}
+  \caption{Overview of the proposed pipeline.}
+  \label{fig:pipeline}
+\end{figure}
+As shown in \cref{fig:pipeline}, ...
+\end{lstlisting}
+\result
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{example-image-a}
+  \caption{Overview of the proposed pipeline.}
+  \label{fig:pipeline}
+\end{figure}
+As shown in \cref{fig:pipeline}, \ldots
+
+Rules:
+\begin{itemize}
+  \item Put \verb|\label| \emph{after} \verb|\caption|, or the number will be wrong.
+  \item Every figure must be referred to in the text with \verb|\cref|.
+  \item Size with \verb|width=0.6\linewidth|, never with fixed centimetres.
+  \item Use PDF for plots and diagrams (sharp at any zoom); PNG/JPG for photos.
+        In Python: \texttt{plt.savefig("figures/loss.pdf", bbox\_inches="tight")}.
+  \item \texttt{[htbp]} lets LaTeX place the figure: here, top, bottom, or own page.
+\end{itemize}
+
+\section{Sub-figures}
+\begin{lstlisting}[style=latexsrc]
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.45\linewidth}
+    \includegraphics[width=\linewidth]{figures/input.png}
+    \caption{Input}\label{fig:input}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\linewidth}
+    \includegraphics[width=\linewidth]{figures/output.png}
+    \caption{Output}\label{fig:output}
+  \end{subfigure}
+  \caption{Example of the method.}\label{fig:example}
+\end{figure}
+\end{lstlisting}
+\result
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.4\linewidth}
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{Input}\label{fig:input}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.4\linewidth}
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Output}\label{fig:output}
+  \end{subfigure}
+  \caption{Example of the method.}\label{fig:example}
+\end{figure}
+\Cref{fig:input} shows the input and \cref{fig:output} the output.
+
+\section{Diagrams}
+Draw diagrams in draw.io, PowerPoint or Figma and export as PDF, or draw them in TikZ
+(see \texttt{chapters/ch3-methodology.tex} in the template for an example).
+
+% ---------------------------------------------------------------------
+\chapter{Tables}
+
+\section{A Results Table}
+\begin{lstlisting}[style=latexsrc]
+\begin{table}[htbp]
+  \centering
+  \caption{Results on the test set (mean $\pm$ std over 5 runs).}
+  \label{tab:results}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Accuracy (\%) & F1 \\
+    \midrule
+    Baseline (SVM)  & 85.1 $\pm$ 0.4 & 0.83 \\
+    Proposed (CNN)  & \textbf{92.6} $\pm$ 0.3 & \textbf{0.91} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+\result
+\begin{table}[htbp]
+  \centering
+  \caption{Results on the test set (mean $\pm$ std over 5 runs).}
+  \label{tab:results}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Accuracy (\%) & F1 \\
+    \midrule
+    Baseline (SVM)  & 85.1 $\pm$ 0.4 & 0.83 \\
+    Proposed (CNN)  & \textbf{92.6} $\pm$ 0.3 & \textbf{0.91} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Rules: caption \emph{above} a table (below a figure); no vertical lines;
+\verb|\toprule|, \verb|\midrule|, \verb|\bottomrule| only; numbers right- or centre-aligned;
+best result in bold; units in the header, not in every cell.
+The numbers above are made up for the example.
+
+\section{Long Text in Cells}
+\texttt{tabularx} with column type \texttt{X} wraps text to fill the line
+(see the related-work table in \texttt{ch2-literature-review.tex}).
+
+\section{Merged Cells}
+\begin{lstlisting}[style=latexsrc]
+\begin{tabular}{llcc}
+  \toprule
+  Dataset & Model & Acc. & F1 \\
+  \midrule
+  \multirow{2}{*}{Dataset A} & SVM & 85.1 & 0.83 \\
+                             & CNN & 92.6 & 0.91 \\
+  \midrule
+  \multicolumn{2}{l}{Average} & 88.9 & 0.87 \\
+  \bottomrule
+\end{tabular}
+\end{lstlisting}
+\result
+\begin{center}
+\begin{tabular}{llcc}
+  \toprule
+  Dataset & Model & Acc. & F1 \\
+  \midrule
+  \multirow{2}{*}{Dataset A} & SVM & 85.1 & 0.83 \\
+                             & CNN & 92.6 & 0.91 \\
+  \midrule
+  \multicolumn{2}{l}{Average} & 88.9 & 0.87 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Tip: build big tables from code. \texttt{pandas.DataFrame.to\_latex()} writes the \texttt{tabular} for you.
+
+% ---------------------------------------------------------------------
+\chapter{Code and Algorithms}
+
+\section{Code Listings}
+Put only short, important code in the report; the full code goes on GitHub.
+\begin{lstlisting}[language=Python, caption={Training loop.}, label={lst:train}]
+for epoch in range(num_epochs):
+    for x, y in loader:
+        loss = criterion(model(x), y)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+\end{lstlisting}
+Written as:
+\begin{lstlisting}[style=latexsrc]
+\begin{lstlisting}[language=Python, caption={Training loop.},
+                  label={lst:train}]
+\end{lstlisting}
+
+\section{Pseudocode}
+\begin{algorithm}[htbp]
+  \caption{Patch-based classification.}\label{alg:patch}
+  \begin{algorithmic}[1]
+    \Require image $I$, patch size $p$, model $f$
+    \Ensure predicted label $\hat{y}$
+    \State split $I$ into patches $\{P_1,\dots,P_k\}$ of size $p \times p$
+    \For{$j = 1$ \textbf{to} $k$}
+      \State $s_j \gets f(P_j)$
+    \EndFor
+    \State $\hat{y} \gets \arg\max_c \frac{1}{k}\sum_{j} s_{j,c}$
+    \State \Return $\hat{y}$
+  \end{algorithmic}
+\end{algorithm}
+The source of \cref{alg:patch} is in \texttt{latex-guide.tex}.
+
+% ---------------------------------------------------------------------
+\chapter{Cross-references and Citations}
+
+\section{Cross-references}
+\begin{lstlisting}[style=latexsrc]
+\label{fig:pipeline}  ->  \cref{fig:pipeline}  ->  "Figure 4.1"
+\label{tab:results}   ->  \cref{tab:results}   ->  "Table 5.1"
+\label{eq:f1}         ->  \cref{eq:f1}         ->  "Equation (3.1)"
+\label{ch:method}     ->  \cref{ch:method}     ->  "Chapter 3"
+\end{lstlisting}
+Never type numbers like ``Figure 3'' by hand: they go wrong when a figure is added.
+Use prefixes \texttt{fig:}, \texttt{tab:}, \texttt{eq:}, \texttt{ch:}, \texttt{sec:} so labels stay readable.
+
+\section{Citations}
+\begin{lstlisting}[style=latexsrc]
+% references.bib
+@inproceedings{he2016resnet,
+  author  = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title   = {Deep Residual Learning for Image Recognition},
+  booktitle = {Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)},
+  year    = {2016},
+  pages   = {770--778}
+}
+% in the text
+ResNet~\cite{he2016resnet} introduced residual connections.
+Several studies~\cite{a2020,b2021,c2022} report ...
+\end{lstlisting}
+\begin{itemize}
+  \item Entry types: \texttt{@article} (journal), \texttt{@inproceedings} (conference),
+        \texttt{@book}, \texttt{@misc} (dataset, website, software).
+  \item Get BibTeX from Zotero (Better BibTeX), Google Scholar (``Cite'' $\to$ BibTeX) or the
+        publisher page, then \textbf{check it}: authors, year, venue.
+  \item \verb|~| before \verb|\cite| keeps the number on the same line as the word.
+  \item Only cited entries appear in the bibliography.
+  \item AI tools invent references that do not exist. Open every paper you cite.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\chapter{Common Errors}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.38\linewidth} X}
+  \toprule
+  Message / symptom & Fix \\
+  \midrule
+  \texttt{Undefined control sequence} & Misspelled command, or its package is missing. \\
+  \texttt{Missing \$ inserted} & Math symbol (\verb|_|, \verb|^|, \verb|\alpha|) outside \verb|$...$|. Write \verb|\_| for an underscore in text. \\
+  \texttt{File `x.png' not found} & Wrong path or name. Paths are relative to \texttt{main.tex}; names are case-sensitive. \\
+  \texttt{??} instead of a number & Compile again; if it stays, the label or BibTeX key is misspelled. \\
+  \texttt{[?]} instead of a citation & BibTeX did not run, or the key is not in \texttt{references.bib}. \\
+  \texttt{Overfull \textbackslash hbox} & Something is too wide: shrink the figure or table, or break the line. \\
+  Figure appears pages later & Normal for floats. Use \texttt{[htbp]}, smaller figures, or \verb|\clearpage| at a chapter end. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+Read the \emph{first} error in the log: later errors are often caused by it.
+
+\end{document}

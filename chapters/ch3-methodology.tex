@@ -1,0 +1,52 @@
+% =====================================================================
+% Chapter 3 — Methodology             Target length: 4--5 pages
+% Test: could another group repeat your work from this chapter alone?
+% =====================================================================
+\chapter{Methodology}
+\label{ch:method}
+
+\section{Overview}
+% One figure of the whole pipeline. TikZ, draw.io or any tool exported as PDF/PNG.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.6cm, every node/.style={draw, rounded corners,
+      minimum height=0.9cm, align=center, font=\small}]
+    \node (a) {Dataset};
+    \node (b) [right=of a] {Pre-\\processing};
+    \node (c) [right=of b] {Model};
+    \node (d) [right=of c] {Evaluation};
+    \draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+  \end{tikzpicture}
+  \caption{Overview of the proposed method.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Dataset}
+% Source and licence, size, classes or variables, statistics, one example.
+\begin{table}[htbp]
+  \centering
+  \caption{Dataset summary.}
+  \label{tab:dataset}
+  \begin{tabular}{lr}
+    \toprule
+    Property & Value \\
+    \midrule
+    Source & \cite{dataset2023} \\
+    Samples & \ldots \\
+    Classes & \ldots \\
+    Licence & \ldots \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Data Preprocessing}
+% Cleaning, transforms, train/validation/test split. How do you avoid data leakage?
+
+\section{Proposed Method}
+% The baseline you compare against, then your method.
+
+\section{Experimental Setup}
+% Hardware (e.g. Google Colab T4), libraries and versions, hyperparameters, random seeds.
+
+\section{Evaluation Metrics}
+% Which metrics and WHY they suit this problem (e.g. F1 for imbalanced classes).

@@ -1,0 +1,48 @@
+% =====================================================================
+% Chapter 2 — Literature Review       Target length: 4--5 pages
+% References (whole report): 15 or more, at least 5 from 2022 or later,
+% at least 70% peer-reviewed (journal/conference). No Wikipedia, blogs or AI answers.
+% Datasets/software as @misc with URL (max 3). IEEE style via BibTeX. Every entry cited.
+% EVERY reference must be real: check the DOI or the paper page yourself.
+% AI tools often invent references that do not exist.
+% =====================================================================
+\chapter{Literature Review}
+\label{ch:lit}
+
+\section{Background Theory}
+% Only the theory a reader needs to follow Chapter 3. Equations are numbered.
+Explain the concepts the project builds on. For example, a model's accuracy is
+\begin{equation}
+  \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}.
+  \label{eq:acc}
+\end{equation}
+
+\section{Related Work}
+% Group papers by APPROACH, not one paragraph per paper.
+% Write synthesis ("Methods based on X perform well on Y but fail when Z"),
+% not a list ("Paper A did X. Paper B did Y.").
+\subsection{Approach A}
+Compare the papers that use this approach~\cite{example2024}.
+
+\subsection{Approach B}
+\ldots
+
+\section{Comparison of Existing Work}
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of related work.}
+  \label{tab:related}
+  \small
+  \begin{tabularx}{\linewidth}{l X l l X}
+    \toprule
+    Work & Method & Dataset & Result & Limitation \\
+    \midrule
+    \cite{example2024} & \ldots & \ldots & \ldots & \ldots \\
+    \cite{dataset2023} & \ldots & \ldots & \ldots & \ldots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Research Gap}
+% What is still missing, and how this project addresses it.
+\Cref{tab:related} shows that \ldots{} This project therefore \ldots

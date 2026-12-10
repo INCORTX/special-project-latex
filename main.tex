@@ -1,0 +1,43 @@
+% =====================================================================
+%  Special Project Report — 05696704 Advanced Project
+%  Compile: pdfLaTeX + BibTeX (Overleaf default), or `latexmk -pdf main.tex`
+%  Page limit: Chapters 1--5 together must not exceed 20 pages.
+% =====================================================================
+\documentclass{specialproject}
+
+\projecttitle{Your Project Title in English}
+\addauthor{Member One}{6xxxxxxx}
+\addauthor{Member Two}{6xxxxxxx}
+\addauthor{Member Three}{6xxxxxxx}
+\addauthor{Member Four}{6xxxxxxx}
+\addauthor{Member Five}{6xxxxxxx}   % delete if the group has 4 members
+\advisor{Dr. Advisor Name}
+% \program{Program Name}   % optional
+\academicyear{2026}
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\input{frontmatter/abstract}
+\input{frontmatter/acknowledgements}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\input{chapters/ch1-introduction}
+\input{chapters/ch2-literature-review}
+\input{chapters/ch3-methodology}
+\input{chapters/ch4-results}
+\input{chapters/ch5-conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendix
+\input{appendices/a-ai-usage}
+\input{appendices/b-contributions}
+
+\end{document}
