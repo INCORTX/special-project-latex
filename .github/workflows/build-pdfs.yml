@@ -3,9 +3,8 @@ name: Build PDFs
 # Rebuilds example-report.pdf (main.tex), latex-guide.pdf and example-report-th.pdf (example-thai.tex), all with
 # XeLaTeX, whenever the LaTeX sources change, and commits them
 # back, so the PDFs in the repository always match the template. The commit is made with the job's token, which does
-# not start this workflow again. XeLaTeX stamps every build with the time and a random ID (the action's container
-# ignores SOURCE_DATE_EPOCH), so a PDF that differs from the committed one only in those fields is put back unchanged:
-# no new commit unless the content changed.
+# not start this workflow again. latexmkrc fixes the build date on GitHub Actions (SOURCE_DATE_EPOCH), so the same source
+# gives byte-identical PDFs and no new commit; the comparison below is a second guard for the date/ID fields.
 on:
   push:
     branches: [main]

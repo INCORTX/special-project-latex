@@ -7,6 +7,7 @@
 
 \section{Overview}
 % One figure of the whole pipeline. TikZ, draw.io or any tool exported as PDF/PNG.
+\Cref{fig:overview} shows the four stages of the method; each section below describes one stage.
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[node distance=0.6cm, every node/.style={draw, rounded corners,
@@ -41,9 +42,51 @@
 
 \section{Data Preprocessing}
 % Cleaning, transforms, train/validation/test split. How do you avoid data leakage?
+% A diagram makes the split clear. Draw it in TikZ (below) or any tool; latex-guide.pdf has more examples.
+The data are split once, before any preprocessing is fitted, as in \cref{fig:split}. The test set is
+used only for the final result.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=5mm and 8mm, >={Stealth}, font=\small,
+      box/.style={draw, rounded corners, minimum width=24mm, minimum height=8mm, align=center}]
+    \node[box]                         (all)   {All samples};
+    \node[box, right=of all, yshift=11mm] (train) {Training (70\%)};
+    \node[box, right=of all]              (val)   {Validation (15\%)};
+    \node[box, right=of all, yshift=-11mm](test)  {Test (15\%)};
+    \draw[->] (all.east) -- (train.west);
+    \draw[->] (all.east) -- (val.west);
+    \draw[->] (all.east) -- (test.west);
+    \node[right=4mm of train, align=left, font=\footnotesize] {fit the model};
+    \node[right=4mm of val,   align=left, font=\footnotesize] {choose settings};
+    \node[right=4mm of test,  align=left, font=\footnotesize] {report once, at the end};
+  \end{tikzpicture}
+  \caption{Train, validation and test split.}
+  \label{fig:split}
+\end{figure}
 
 \section{Proposed Method}
-% The baseline you compare against, then your method.
+% The baseline you compare against, then your method. Pseudocode helps when the steps matter;
+% write them in words and maths, not in a programming language (see latex-guide.pdf).
+\Cref{alg:method} summarises the training procedure.
+\begin{algorithm}[htbp]
+  \caption{Training the proposed model.}
+  \label{alg:method}
+  \begin{algorithmic}[1]
+    \Require training set $D_{\mathrm{train}}$, validation set $D_{\mathrm{val}}$, epochs $E$
+    \Ensure trained model $f^{*}$
+    \State initialise model $f$; $best \gets 0$
+    \For{$e = 1$ \textbf{to} $E$}
+      \ForAll{mini-batch $(x, y) \in D_{\mathrm{train}}$}
+        \State update $f$ to reduce the loss $\mathcal{L}(f(x), y)$
+      \EndFor
+      \State $s \gets$ F1-score of $f$ on $D_{\mathrm{val}}$
+      \If{$s > best$}
+        \State $best \gets s$; $f^{*} \gets f$ \Comment{keep the best model}
+      \EndIf
+    \EndFor
+    \State \Return $f^{*}$
+  \end{algorithmic}
+\end{algorithm}
 
 \section{Experimental Setup}
 % Hardware (e.g. Google Colab T4), libraries and versions, hyperparameters, random seeds.
