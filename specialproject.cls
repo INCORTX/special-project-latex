@@ -37,6 +37,7 @@
 \captionsetup{font=small,labelfont=bf}
 \RequirePackage[numbers,square,sort&compress]{natbib}
 \RequirePackage[hidelinks]{hyperref}
+\hypersetup{pdfcreator={LaTeX with the INCORTX special project template}}   % PDF properties; change it with \hypersetup
 \RequirePackage[nameinlink,capitalise]{cleveref}
 
 % ---------- Chapter headings: compact, centred ----------
@@ -81,7 +82,7 @@
 \renewcommand{\maketitle}{%
   \begin{titlepage}
     \centering
-    \vspace*{1in}
+    \vspace*{0.4in}
     {\Large\bfseries\MakeUppercase{\@projecttitle}\par}
     \vfill
     {\large\begin{tabular}{l l}\@authorlist\end{tabular}\par}
