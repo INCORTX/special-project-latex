@@ -1,14 +1,14 @@
 %% specialproject.cls — Special project / thesis-style report. Free to use for any course or institution. Edit freely.
-%%   \documentclass{specialproject}          English, pdfLaTeX (Overleaf's default), Times
-%%   \documentclass[thai]{specialproject}    Thai, XeLaTeX, TH Sarabun New from fonts/, Thai headings and labels
-%%   \documentclass[xetex]{specialproject}   English, XeLaTeX, Times (TeX Gyre Termes); any font with \reportfont or \setmainfont
+%% Builds with XeLaTeX (latexmkrc in this folder selects it, on Overleaf too).
+%%   \documentclass{specialproject}          English, Times (TeX Gyre Termes)
+%%   \documentclass[thai]{specialproject}    Thai, TH Sarabun New from fonts/, Thai headings and labels
+%%   any font: \reportfont{Name} (files in fonts/) or \setmainfont{Name} (installed fonts)
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{specialproject}[2026/12/12 Special Project report]
 
 \newif\if@sp@thai
-\newif\if@sp@xe
-\DeclareOption{thai}{\@sp@thaitrue\@sp@xetrue}
-\DeclareOption{xetex}{\@sp@xetrue}
+\DeclareOption{thai}{\@sp@thaitrue}
+\DeclareOption{xetex}{}   % accepted for older main.tex files; XeLaTeX is always used now
 \ProcessOptions\relax
 
 \LoadClass[12pt,a4paper,oneside]{report}
@@ -17,30 +17,23 @@
 % ---------- Page layout ----------
 \RequirePackage[a4paper,left=1.5in,right=1in,top=1in,bottom=1in]{geometry}
 % ---------- Fonts ----------
-\if@sp@xe
-  \ifXeTeX\else
-    \ClassError{specialproject}{The thai and xetex options need XeLaTeX}%
-      {Overleaf: Menu -> Compiler -> XeLaTeX. Locally: latexmk -xelatex main.tex}%
-  \fi
-  \RequirePackage{newtxmath}            % math stays Times-like
-  \RequirePackage[no-math]{fontspec}
-  % \reportfont[options]{Name}: the font in fonts/Name-Regular.ttf, -Bold, -Italic, -BoldItalic
-  \newcommand{\reportfont}[2][]{\setmainfont{#2}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular,
-    BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, #1]}
-  \if@sp@thai
-    \reportfont[Scale=1.4]{THSarabunNew}  % Scale: TH Sarabun New is small; 1.4 x 12pt ~ the usual 16-17pt Thai body size
-    \XeTeXlinebreaklocale "th"            % break Thai lines between words
-    \XeTeXlinebreakskip = 0pt plus 1pt
-  \else
-    \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
-      ItalicFont=*-italic, BoldItalicFont=*-bolditalic]   % TeX Gyre Termes = Times, found by file name (TeX Live, Overleaf)
-  \fi
+\ifXeTeX\else
+  \ClassError{specialproject}{This template builds with XeLaTeX}%
+    {Keep the file latexmkrc next to main.tex (Overleaf and latexmk read it), or choose
+     Menu -> Compiler -> XeLaTeX on Overleaf, or run latexmk -xelatex main.tex}%
+\fi
+\RequirePackage{newtxmath}            % math stays Times-like
+\RequirePackage[no-math]{fontspec}
+% \reportfont[options]{Name}: the font in fonts/Name-Regular.ttf, -Bold, -Italic, -BoldItalic
+\newcommand{\reportfont}[2][]{\setmainfont{#2}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular,
+  BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, #1]}
+\if@sp@thai
+  \reportfont[Scale=1.4]{THSarabunNew}  % Scale: TH Sarabun New is small; 1.4 x 12pt ~ the usual 16-17pt Thai body size
+  \XeTeXlinebreaklocale "th"            % break Thai lines between words
+  \XeTeXlinebreakskip = 0pt plus 1pt
 \else
-  \RequirePackage[T1]{fontenc}
-  \RequirePackage[utf8]{inputenc}
-  \RequirePackage{newtxtext,newtxmath}   % Times-like text and math
-  \newcommand{\reportfont}[2][]{\ClassError{specialproject}{\string\reportfont\space needs XeLaTeX}%
-    {Use \string\documentclass[xetex]{specialproject} or [thai] and compile with XeLaTeX.}}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]   % TeX Gyre Termes = Times, found by file name (TeX Live, Overleaf)
 \fi
 \RequirePackage{setspace}
 \onehalfspacing

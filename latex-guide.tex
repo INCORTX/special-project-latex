@@ -30,10 +30,10 @@
 
 \section{Compiling}
 \begin{description}
-  \item[Overleaf] Upload the folder as a zip. Press \emph{Recompile}. Free plan: one collaborator per project.
+  \item[Overleaf] Upload the folder as a zip. Press \emph{Recompile} (the \texttt{latexmkrc} file makes Overleaf use XeLaTeX). Free plan: one collaborator per project.
   \item[VS Code / Antigravity] Install TeX Live (MacTeX on macOS) and the
         \emph{LaTeX Workshop} extension. Open the folder; saving \texttt{main.tex} builds the PDF.
-  \item[Terminal] \texttt{latexmk -pdf main.tex} (runs pdfLaTeX and BibTeX as many times as needed).
+  \item[Terminal] \texttt{latexmk main.tex} (runs XeLaTeX and BibTeX as many times as needed; \texttt{latexmkrc} picks XeLaTeX).
 \end{description}
 LaTeX needs several passes: the first writes labels and citations, the next fills them in.
 \texttt{??} in the PDF means a pass is missing or a label is misspelled.
@@ -241,8 +241,8 @@ Draw diagrams in draw.io, PowerPoint or Figma and export as PDF, or draw them in
   \end{tabular}
 \end{table}
 Rules: caption \emph{above} a table (below a figure); no vertical lines;
-\verb|\toprule|, \verb|\midrule|, \verb|\bottomrule| only; numbers right- or centre-aligned;
-best result in bold; units in the header, not in every cell.
+only the rules \verb|\toprule|, \verb|\midrule| and \verb|\bottomrule|;
+numbers right- or centre-aligned; best result in bold; units in the header, not in every cell.
 The numbers above are made up for the example.
 
 \section{Long Text in Cells}

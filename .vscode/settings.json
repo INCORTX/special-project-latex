@@ -1,13 +1,13 @@
 {
-  "latex-workshop.latex.recipe.default": "latexmk (pdflatex)",
+  "latex-workshop.latex.recipe.default": "latexmk (xelatex)",
   "latex-workshop.latex.recipes": [
-    { "name": "latexmk (pdflatex)", "tools": ["latexmk"] }
+    { "name": "latexmk (xelatex)", "tools": ["latexmk"] }
   ],
   "latex-workshop.latex.tools": [
     {
       "name": "latexmk",
       "command": "latexmk",
-      "args": ["-pdf", "-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"]
+      "args": ["-xelatex", "-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"]
     }
   ],
   "latex-workshop.latex.autoBuild.run": "onSave",

@@ -11,24 +11,22 @@ five chapters, IEEE references and appendices. Free to use for any course or ins
   pseudocode, references and common errors, each shown as code and result.
 
 ## Language and font
-Pick one line at the top of `main.tex` (the others are there as comments):
+The template builds with **XeLaTeX**. The file `latexmkrc` makes Overleaf and `latexmk` use it, so there is nothing to set.
 
-| Line | Language | Compiler | Font |
-|---|---|---|---|
-| `\documentclass{specialproject}` | English | pdfLaTeX (Overleaf's default) | Times |
-| `\documentclass[thai]{specialproject}` | Thai: Thai cover, headings, captions and references (บทที่, สารบัญ, รูปที่, ตารางที่, บรรณานุกรม) | **XeLaTeX** | TH Sarabun New from `fonts/` |
-| `\documentclass[xetex]{specialproject}` | English | **XeLaTeX** | Times, or any font below |
+| First line of `main.tex` | Language | Font |
+|---|---|---|
+| `\documentclass{specialproject}` | English | Times (TeX Gyre Termes) |
+| `\documentclass[thai]{specialproject}` | Thai: Thai cover, headings, captions and references (บทที่, สารบัญ, รูปที่, ตารางที่, บรรณานุกรม) | TH Sarabun New from `fonts/` |
 
-With XeLaTeX, change the font in `main.tex`:
+Another font, after `\documentclass` in `main.tex`:
 - a font in `fonts/` (four files `Name-Regular.ttf`, `-Bold`, `-Italic`, `-BoldItalic`): `\reportfont{Name}`, or `\reportfont[Scale=1.4]{Name}` to enlarge a small Thai font;
 - a font installed on your computer: `\setmainfont{Cambria}` (Overleaf has its own font list).
 
-XeLaTeX on Overleaf: Menu → Compiler → XeLaTeX. Locally: `latexmk -xelatex main.tex`.
 `fonts/` holds TH Sarabun New under the GPL (see `fonts/README.md`); add only fonts whose licence lets you share them.
 
 ## Use on Overleaf
 1. Code → Download ZIP, then Overleaf → New Project → Upload Project (or Import from GitHub).
-2. The default compiler (pdfLaTeX) works as is.
+2. Press Recompile. `latexmkrc` makes Overleaf use XeLaTeX; keep that file in the project.
 3. Overleaf's free plan allows one collaborator per project. For a larger group, use Git with a local LaTeX install,
    or check whether your institution has an Overleaf licence.
 
@@ -38,7 +36,7 @@ XeLaTeX on Overleaf: Menu → Compiler → XeLaTeX. Locally: `latexmk -xelatex m
    to build with `latexmk` on every save.
 3. Open this folder, open `main.tex`, save. The PDF opens in a tab (`Ctrl/Cmd+Alt+V`).
 
-Terminal: `latexmk -pdf main.tex`.
+Terminal: `latexmk main.tex` (XeLaTeX, from `latexmkrc`).
 
 ## Fill in
 In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor`, `\faculty`, `\university`,
@@ -57,6 +55,7 @@ In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor
 | `appendices/b-contributions.tex` | What each author did (group projects; delete for a single author) |
 | `references.bib` | From Zotero or Google Scholar; every entry must be a real source |
 | `specialproject.cls` | Page layout |
-| `example-thai.tex` | A short report in Thai (XeLaTeX) |
+| `example-thai.tex` | A short report in Thai |
+| `latexmkrc` | Makes Overleaf and latexmk build with XeLaTeX |
 | `fonts/` | TH Sarabun New and its licence |
 | `latex-guide.tex` | Source of the LaTeX guide (not part of the report) |
