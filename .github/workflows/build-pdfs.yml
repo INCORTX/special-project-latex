@@ -2,8 +2,9 @@ name: Build PDFs
 
 # Rebuilds example-report.pdf (from main.tex) and latex-guide.pdf whenever the LaTeX sources change, and commits them
 # back, so the PDFs in the repository always match the template. The commit is made with the job's token, which does
-# not start this workflow again. SOURCE_DATE_EPOCH = the commit time, so an unchanged source gives identical bytes and
-# no new commit.
+# not start this workflow again. pdfLaTeX stamps every build with the time and a random ID (the action's container
+# ignores SOURCE_DATE_EPOCH), so a PDF that differs from the committed one only in those fields is put back unchanged:
+# no new commit unless the content changed.
 on:
   push:
     branches: [main]
@@ -22,10 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix the build time to the commit time
-        run: |
-          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
-          echo "FORCE_SOURCE_DATE=1" >> "$GITHUB_ENV"
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: |
@@ -35,6 +32,15 @@ jobs:
       - name: Commit the PDFs if they changed
         run: |
           mv main.pdf example-report.pdf
+          for f in example-report.pdf latex-guide.pdf; do
+            git show "HEAD:$f" > "/tmp/old.pdf" 2>/dev/null || continue
+            if python3 - "$f" /tmp/old.pdf <<'PY'
+          import re, sys
+          strip = lambda p: re.sub(rb"/(CreationDate|ModDate) \(D:[^)]*\)|/ID \[<[0-9A-Fa-f]+> ?<[0-9A-Fa-f]+>\]", b"", open(p, "rb").read())
+          sys.exit(0 if strip(sys.argv[1]) == strip(sys.argv[2]) else 1)
+          PY
+            then git checkout -- "$f"; echo "$f: only the date/ID changed, kept the committed copy"; fi
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add example-report.pdf latex-guide.pdf
