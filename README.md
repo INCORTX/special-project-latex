@@ -6,8 +6,8 @@ five chapters, IEEE references and appendices. Free to use for any course or ins
 - **[example-report.pdf](example-report.pdf)** — what `main.tex` builds as it is (the placeholder text of every chapter).
   After changing the template, rebuild all three with `./build-pdfs.sh` and commit them with the change.
 - **[example-report-th.pdf](example-report-th.pdf)** — the same kind of report in Thai, built from `example-thai.tex`.
-- **[latex-guide.pdf](latex-guide.pdf)** — a LaTeX guide: text, text size, lists, equations, figures, TikZ diagrams, tables, code,
-  pseudocode, references and common errors, each shown as code and result.
+- **[latex-guide.pdf](latex-guide.pdf)** — a LaTeX guide: writing in Thai, text, text size, lists, equations, picture formats (use vector), charts from Python, TikZ diagrams, tables, code,
+  pseudocode, references, getting and cleaning BibTeX entries, and common errors, each shown as code and result.
 
 ## Language and font
 The template builds with **XeLaTeX**. The file `latexmkrc` makes Overleaf and `latexmk` use it, so there is nothing to set.
@@ -62,4 +62,5 @@ In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor
 | `latexmkrc` | Makes Overleaf and latexmk build with XeLaTeX |
 | `build-pdfs.sh` | Rebuilds the three PDFs in this folder |
 | `fonts/` | TH Sarabun New and its licence |
+| `figures/` | Put your figures here (PDF for charts and diagrams). `make-example-chart.py` shows a matplotlib chart saved as vector PDF |
 | `latex-guide.tex` | Source of the LaTeX guide (not part of the report) |

@@ -4,7 +4,13 @@
 % =====================================================================
 \documentclass{specialproject}
 \usepackage{mwe}
-\usepackage{float}   % [H]: keep each Result right under its code (in this guide only; in a report use [htbp])   % provides example-image-a, example-image-b (placeholders)
+\usepackage{float}
+% Thai samples in this English guide: TH Sarabun New from fonts/, with Thai line breaking inside \thaisample
+\newfontfamily\thaifont{THSarabunNew}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Scale=1.4]
+\usepackage{fancyvrb}   % code that contains Thai: listings cannot lay out Thai, Verbatim can
+\DefineVerbatimEnvironment{ThaiCode}{Verbatim}{formatcom=\thaifont, frame=single, framesep=2mm, rulecolor=\color{gray!40}}
+\newcommand{\thaisample}[1]{{\thaifont\XeTeXlinebreaklocale "th"\XeTeXlinebreakskip=0pt plus 1pt #1}}   % [H]: keep each Result right under its code (in this guide only; in a report use [htbp])   % provides example-image-a, example-image-b (placeholders)
 
 \lstdefinestyle{latexsrc}{language=[LaTeX]TeX, numbers=none, backgroundcolor=\color{gray!8}}
 \newcommand{\result}{\par\noindent\textbf{Result:}\par}
@@ -38,6 +44,62 @@
 \end{description}
 LaTeX needs several passes: the first writes labels and citations, the next fills them in.
 \texttt{??} in the PDF means a pass is missing or a label is misspelled.
+
+% ---------------------------------------------------------------------
+\chapter{Writing in Thai}
+
+\section{Switching the Report to Thai}
+Change one line in \texttt{main.tex}; nothing else needs setting up (\texttt{latexmkrc} already makes
+Overleaf and \texttt{latexmk} use XeLaTeX, which Thai needs):
+\begin{lstlisting}[style=latexsrc]
+\documentclass[thai]{specialproject}
+\end{lstlisting}
+The \texttt{thai} option
+\begin{itemize}
+  \item sets the font to TH Sarabun New from \texttt{fonts/}, enlarged 1.4 times (about 16--17\,pt);
+  \item breaks Thai lines between words (Thai has no spaces between words);
+  \item writes the fixed words in Thai: the cover, \thaisample{บทที่ สารบัญ สารบัญรูป สารบัญตาราง บรรณานุกรม ภาคผนวก};
+  \item names floats \thaisample{รูปที่ ตารางที่ อัลกอริทึมที่}, so \verb|\cref{fig:x}| gives \thaisample{รูปที่ 2.1};
+  \item turns \verb|\Require|/\verb|\Ensure| in pseudocode into \thaisample{ข้อมูลเข้า:/ผลลัพธ์:}.
+\end{itemize}
+\texttt{example-thai.tex} is a whole short report in Thai with figures, tables, an equation,
+pseudocode and citations: copy from it.
+
+\section{Thai and English Together}
+Type English words straight into Thai text; they use the same font. Put a space before and after
+English words and numbers, as in printed Thai.
+\begin{ThaiCode}
+แบบจำลอง Convolutional Neural Network (CNN) ได้ค่า F1 เท่ากับ 0.87
+ดัง\cref{tab:results} ซึ่งสูงกว่าวิธีพื้นฐาน~\cite{he2016resnet}
+\end{ThaiCode}
+\result \thaisample{แบบจำลอง Convolutional Neural Network (CNN) ได้ค่า F1 เท่ากับ 0.87
+ดังตารางที่ 4.1 ซึ่งสูงกว่าวิธีพื้นฐาน [1]}
+
+\medskip\noindent
+Write \thaisample{ดัง}\verb|\cref{...}| without a space, so the line cannot break between the two words.
+Equations, code and numbers stay as they are in English.
+
+\section{Line Breaks in Thai}
+XeLaTeX finds Thai word boundaries with a dictionary. It is right almost always; when a line breaks
+inside a word (often a name or a new term), stop it or add a break point yourself:
+\begin{ThaiCode}
+\mbox{กรุงเทพมหานคร}            % never break inside this word
+คอนโวลูชัน\hspace{0pt}นิวรัล      % a break point here (an invisible space)
+\end{ThaiCode}
+Check the final PDF for words split across lines, especially in titles and table cells.
+
+\section{Another Font}
+Put the four files of the font in \texttt{fonts/}, named
+\begin{center}
+\texttt{Name-Regular.ttf}\quad \texttt{Name-Bold.ttf}\quad \texttt{Name-Italic.ttf}\quad \texttt{Name-BoldItalic.ttf}
+\end{center}
+then, after \verb|\documentclass| in \texttt{main.tex}:
+\begin{lstlisting}[style=latexsrc]
+\reportfont[Scale=1.4]{THSarabunNew}   % Scale: Thai fonts are drawn small
+\setmainfont{Cambria}                  % or a font installed on your computer
+\end{lstlisting}
+Only add fonts whose licence lets you share them (TH Sarabun New is under the GPL; see
+\texttt{fonts/README.md}). Fonts bought or bundled with Windows or macOS may not be shared.
 
 % ---------------------------------------------------------------------
 \chapter{Text}
@@ -188,6 +250,37 @@ The loss $L$ decreases as $n \to \infty$.
 % ---------------------------------------------------------------------
 \chapter{Figures}
 
+\section{Picture Formats: Use Vector}\label{sec:formats}
+A \emph{vector} picture stores lines, shapes and text, so it stays sharp at any zoom and in print, and
+its text can be searched. A \emph{raster} picture stores pixels and goes blurry when enlarged.
+Charts, diagrams, flowcharts and plots must be vector; only photos and screenshots are raster.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l l X}
+  \toprule
+  Format & Kind & Use it for \\
+  \midrule
+  \textbf{PDF} & vector & charts and diagrams: \textbf{the first choice}; \verb|\includegraphics| reads it directly \\
+  \textbf{SVG} & vector & what draw.io, Figma, Inkscape and the web make; \textbf{export or convert it to PDF} first \\
+  EPS & vector & old tools; works, but PDF is simpler \\
+  TikZ & vector & diagrams drawn in \LaTeX{} itself (\cref{sec:diagrams}) \\
+  PNG & raster & screenshots, images with sharp edges; at least 300\,dpi at the printed size \\
+  JPG & raster & photographs only (it blurs lines and text) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+Where to get a PDF:
+\begin{itemize}
+  \item draw.io: File $\to$ Export as $\to$ PDF, tick ``Crop''. Figma: Export $\to$ PDF.
+  \item PowerPoint / Keynote: select the drawing, save as PDF, or Export $\to$ PDF and crop.
+  \item An SVG file: open it in Inkscape and Save As PDF, or on the command line
+        \texttt{inkscape fig.svg --export-filename=fig.pdf}.
+  \item Python (matplotlib, seaborn): \texttt{savefig("fig.pdf")} (\cref{sec:python}).
+  \item Never take a screenshot of a chart: it turns vector into blurry pixels.
+\end{itemize}
+
 \section{One Figure}
 \begin{lstlisting}[style=latexsrc]
 \begin{figure}[htbp]
@@ -212,8 +305,7 @@ Rules:
   \item Put \verb|\label| \emph{after} \verb|\caption|, or the number will be wrong.
   \item Every figure must be referred to in the text with \verb|\cref|.
   \item Size with \verb|width=0.6\linewidth|, never with fixed centimetres.
-  \item Use PDF for plots and diagrams (sharp at any zoom); PNG/JPG for photos.
-        In Python: \texttt{plt.savefig("figures/loss.pdf", bbox\_inches="tight")}.
+  \item Use PDF (vector) for charts and diagrams, PNG/JPG only for photos (\cref{sec:formats}).
   \item \texttt{[htbp]} lets LaTeX place the figure: here, top, bottom, or own page.
 \end{itemize}
 
@@ -247,7 +339,46 @@ Rules:
 \end{figure}
 \Cref{fig:input} shows the input and \cref{fig:output} the output.
 
-\section{Diagrams}
+\section{Charts from Python}\label{sec:python}
+Make the chart at the size it will have in the report, save it as PDF, and include it at that width.
+Then its text is the same size as the caption, and it stays sharp. The template's text width is
+5.77\,in (A4 minus the margins).
+\begin{lstlisting}[language=Python, style=latexsrc]
+import matplotlib.pyplot as plt
+
+WIDTH = 0.8 * 5.77                       # inches: 0.8 of the text width
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.serif": ["Times New Roman", "TeX Gyre Termes", "DejaVu Serif"],
+    "font.size": 10,                     # report text is 12 pt
+    "pdf.fonttype": 42,                  # keep text as text in the PDF
+})
+fig, ax = plt.subplots(figsize=(WIDTH, 0.45 * WIDTH))
+ax.plot(epochs, train_loss, label="Training")
+ax.plot(epochs, val_loss, label="Validation", linestyle="--")
+ax.set_xlabel("Epoch"); ax.set_ylabel("Loss"); ax.legend(frameon=False)
+fig.savefig("figures/loss.pdf", bbox_inches="tight")   # PDF, not PNG
+\end{lstlisting}
+\begin{lstlisting}[style=latexsrc]
+\includegraphics[width=0.8\linewidth]{figures/loss.pdf}   % same 0.8 as in Python
+\end{lstlisting}
+\result
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/example-chart.pdf}
+  \caption{Training and validation loss. Made by \texttt{figures/make-example-chart.py}.}
+  \label{fig:loss}
+\end{figure}
+Rules for charts:
+\begin{itemize}
+  \item Axis labels with units; a legend or direct labels; no chart title (the caption is the title).
+  \item Lines must still be told apart in black and white: use line styles or markers, not only colour.
+  \item Same colours for the same method in every chart of the report.
+  \item Keep the script (\texttt{figures/make-...py}) so the chart can be made again with new results.
+  \item Seaborn and pandas plots are matplotlib underneath: the same \texttt{savefig} works.
+\end{itemize}
+
+\section{Diagrams}\label{sec:diagrams}
 Two ways: draw in draw.io, PowerPoint or Figma, export as PDF and include it like a picture; or draw it in
 \LaTeX{} with TikZ, which keeps the same font and is easy to change. A pipeline (boxes placed
 \verb|right=of| each other, joined by arrows):
@@ -525,6 +656,60 @@ Several studies~\cite{a2020,b2021,c2022} report ...
   \item \verb|~| before \verb|\cite| keeps the number on the same line as the word.
   \item Only cited entries appear in the bibliography.
   \item AI tools invent references that do not exist. Open every paper you cite.
+\end{itemize}
+
+\section{Getting BibTeX Entries}
+Never type an entry by hand. Copy it, then check it.
+\begin{itemize}
+  \item \textbf{Google Scholar}: under the paper, Cite $\to$ BibTeX. Quick, but often incomplete:
+        check the venue and the pages.
+  \item \textbf{DOI}: paste the DOI into \url{https://www.doi2bib.org}, or use the publisher's
+        ``Cite'' or ``Export citation'' button on the paper's page. Best quality.
+  \item \textbf{Zotero} with the Better BibTeX add-on: keep every paper there and export the whole
+        library to \texttt{references.bib}. Best for a group: one shared library.
+  \item \textbf{arXiv}: the ``Export BibTeX citation'' link. If the paper was later published in a journal or
+        conference, cite that version instead.
+\end{itemize}
+
+\section{Entry Types}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l X l}
+  \toprule
+  Type & For & Needs \\
+  \midrule
+  \texttt{@article} & journal paper & \texttt{journal, volume, number, pages, year} \\
+  \texttt{@inproceedings} & conference or workshop paper & \texttt{booktitle, pages, year} \\
+  \texttt{@book} & book & \texttt{publisher, year} \\
+  \texttt{@misc} & dataset, software, website, arXiv preprint & \texttt{howpublished} or \texttt{url}, \texttt{note}, \texttt{year} \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\begin{lstlisting}[style=latexsrc]
+@misc{kaggle2020cells,
+  author       = {{Kaggle}},
+  title        = {Blood Cell Images},
+  howpublished = {\url{https://www.kaggle.com/datasets/...}},
+  note         = {Accessed 15 Jan. 2027},
+  year         = {2020}
+}
+\end{lstlisting}
+
+\section{Cleaning an Entry}
+\begin{itemize}
+  \item \textbf{Key}: short and readable, \texttt{author+year+word}: \texttt{he2016resnet}. Keep it once
+        chosen; the text uses it.
+  \item \textbf{Capitals in titles}: IEEE style lowercases titles, so protect acronyms and names with
+        braces:
+\begin{lstlisting}[style=latexsrc]
+title = {{CNN}-Based Counting of {Plasmodium} Parasites},
+\end{lstlisting}
+  \item \textbf{Authors}: \verb|Last, First and Last, First|. A group as author goes in double braces:
+        \verb|{{World Health Organization}}|.
+  \item \textbf{Delete} \texttt{abstract}, \texttt{keywords}, \texttt{file} and similar fields: they are not printed.
+  \item \textbf{One entry per paper}: the same paper copied twice under two keys appears twice.
+  \item If the bibliography shows \texttt{??} or a missing entry, read the BibTeX warnings in the log
+        (Overleaf: ``Logs and output files'').
 \end{itemize}
 
 % ---------------------------------------------------------------------
