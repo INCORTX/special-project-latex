@@ -141,6 +141,20 @@
   \end{algorithmic}
 \end{algorithm}
 
+\section{ตัวอย่างโค้ด}
+โค้ดเขียนในกล่อง \texttt{lstlisting} ได้ตามปกติ ความคิดเห็นภาษาไทยในโค้ดแสดงได้
+(ตัวเลือก \texttt{thai} เปลี่ยนเฉพาะตัวอักษรไทยในโค้ดเป็น TH Sarabun New ให้เอง)
+\begin{lstlisting}[language=Python, caption={นับเซลล์จากภาพหนึ่งภาพ}, label={lst:th-count}]
+import cv2
+
+def count_cells(path):
+    image = cv2.imread(path)                 # อ่านภาพ
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    _, mask = cv2.threshold(gray, 0, 255, cv2.THRESH_OTSU)
+    n, _ = cv2.connectedComponents(mask)     # นับกลุ่มพิกเซลที่ติดกัน
+    return n - 1                             # ไม่นับพื้นหลัง
+\end{lstlisting}
+
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

@@ -36,10 +36,23 @@
 % \reportfont[options]{Name}: the font in fonts/Name-Regular.ttf, -Bold, -Italic, -BoldItalic
 \newcommand{\reportfont}[2][]{\setmainfont{#2}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular,
   BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, #1]}
+% Thai fallback in code (used by the thai option below). Defined outside \if...\fi: TeX would miscount
+% the \if tokens inside these macros when it skips the block. No \begingroup: a Thai run can end at a
+% closing brace, which would leave a group open.
+\newif\ifsp@thaisw
+\newcommand{\sp@thaiin}{\edef\@tempa{\f@family}\edef\@tempb{\ttdefault}%
+  \ifx\@tempa\@tempb\sp@thaiswtrue\sp@thaicodefont\fi}
+\newcommand{\sp@thaiout}{\ifsp@thaisw\sp@thaiswfalse\fontfamily{\ttdefault}\selectfont\fi}
 \if@sp@thai
   \reportfont[Scale=1.4]{THSarabunNew}  % Scale: TH Sarabun New is small; 1.4 x 12pt ~ the usual 16-17pt Thai body size
   \XeTeXlinebreaklocale "th"            % break Thai lines between words
   \XeTeXlinebreakskip = 0pt plus 1pt
+  % Thai inside code (lstlisting, \texttt, \verb): the code font has no Thai letters, so Thai characters
+  % in typewriter text switch to TH Sarabun New and back (ucharclasses). Other text keeps its own font.
+  \RequirePackage[Thai]{ucharclasses}
+  \newfontfamily\sp@thaicodefont{THSarabunNew}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular,
+    BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Scale=1.4]
+  \setTransitionsFor{Thai}{\sp@thaiin}{\sp@thaiout}
 \else
   \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
     ItalicFont=*-italic, BoldItalicFont=*-bolditalic]   % TeX Gyre Termes = Times, found by file name (TeX Live, Overleaf)
@@ -107,6 +120,8 @@
   \crefname{appendix}{ภาคผนวก}{ภาคผนวก}     \Crefname{appendix}{ภาคผนวก}{ภาคผนวก}
   \crefname{algorithm}{อัลกอริทึมที่}{อัลกอริทึมที่} \Crefname{algorithm}{อัลกอริทึมที่}{อัลกอริทึมที่}
   \floatname{algorithm}{อัลกอริทึมที่}
+  \AtBeginDocument{\renewcommand{\lstlistingname}{โค้ดที่}\renewcommand{\lstlistlistingname}{สารบัญโค้ด}}
+  \crefname{listing}{โค้ดที่}{โค้ดที่} \Crefname{listing}{โค้ดที่}{โค้ดที่}
   \renewcommand{\listalgorithmname}{สารบัญอัลกอริทึม}
   \algrenewcommand{\algorithmicrequire}{\textbf{ข้อมูลเข้า:}}
   \algrenewcommand{\algorithmicensure}{\textbf{ผลลัพธ์:}}

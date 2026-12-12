@@ -79,6 +79,12 @@ English words and numbers, as in printed Thai.
 Write \thaisample{ดัง}\verb|\cref{...}| without a space, so the line cannot break between the two words.
 Equations, code and numbers stay as they are in English.
 
+\section{Thai in Code}
+Code boxes and \verb|\texttt| use a typewriter font that has no Thai letters. With the \texttt{thai}
+option, Thai characters in code switch to TH Sarabun New by themselves, so Thai comments in
+\texttt{lstlisting} just work; the rest of the code keeps its typewriter font and alignment.
+\texttt{example-thai.tex} has a Python listing with Thai comments.
+
 \section{Line Breaks in Thai}
 XeLaTeX finds Thai word boundaries with a dictionary. It is right almost always; when a line breaks
 inside a word (often a name or a new term), stop it or add a break point yourself:
