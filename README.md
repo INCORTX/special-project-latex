@@ -4,8 +4,7 @@ A report template, in English or Thai, for a special project, senior project or 
 five chapters, IEEE references and appendices. Free to use for any course or institution.
 
 - **[example-report.pdf](example-report.pdf)** — what `main.tex` builds as it is (the placeholder text of every chapter).
-  All three PDFs are rebuilt by GitHub Actions on every push that changes a `.tex`, `.cls` or `.bib` file:
-  run `git pull` before you push again.
+  After changing the template, rebuild all three with `./build-pdfs.sh` and commit them with the change.
 - **[example-report-th.pdf](example-report-th.pdf)** — the same kind of report in Thai, built from `example-thai.tex`.
 - **[latex-guide.pdf](latex-guide.pdf)** — a LaTeX guide: text, text size, lists, equations, figures, TikZ diagrams, tables, code,
   pseudocode, references and common errors, each shown as code and result.
@@ -61,5 +60,6 @@ In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor
 | `specialproject.cls` | Page layout |
 | `example-thai.tex` | A short report in Thai |
 | `latexmkrc` | Makes Overleaf and latexmk build with XeLaTeX |
+| `build-pdfs.sh` | Rebuilds the three PDFs in this folder |
 | `fonts/` | TH Sarabun New and its licence |
 | `latex-guide.tex` | Source of the LaTeX guide (not part of the report) |

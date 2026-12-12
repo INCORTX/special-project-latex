@@ -105,7 +105,11 @@
   \crefname{table}{ตารางที่}{ตารางที่}         \Crefname{table}{ตารางที่}{ตารางที่}
   \crefname{equation}{สมการ}{สมการ}         \Crefname{equation}{สมการ}{สมการ}
   \crefname{appendix}{ภาคผนวก}{ภาคผนวก}     \Crefname{appendix}{ภาคผนวก}{ภาคผนวก}
-  \crefname{algorithm}{อัลกอริทึม}{อัลกอริทึม} \Crefname{algorithm}{อัลกอริทึม}{อัลกอริทึม}
+  \crefname{algorithm}{อัลกอริทึมที่}{อัลกอริทึมที่} \Crefname{algorithm}{อัลกอริทึมที่}{อัลกอริทึมที่}
+  \floatname{algorithm}{อัลกอริทึมที่}
+  \renewcommand{\listalgorithmname}{สารบัญอัลกอริทึม}
+  \algrenewcommand{\algorithmicrequire}{\textbf{ข้อมูลเข้า:}}
+  \algrenewcommand{\algorithmicensure}{\textbf{ผลลัพธ์:}}
 \fi
 
 % ---------- Chapter headings: compact, centred ----------
