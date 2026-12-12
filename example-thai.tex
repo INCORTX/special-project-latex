@@ -1,0 +1,83 @@
+% =====================================================================
+%  ตัวอย่างรายงานภาษาไทย (Thai example) — compile with XeLaTeX:
+%    Overleaf: Menu -> Compiler -> XeLaTeX      locally: latexmk -xelatex example-thai.tex
+%  The thai option sets TH Sarabun New (from fonts/), Thai line breaking, and Thai words for
+%  the cover, contents, figures, tables and references. English words in the text use the same font.
+%  To write your report in Thai, change main.tex to \documentclass[thai]{specialproject}
+%  and write the chapters in Thai, as below. GitHub Actions builds this file to example-report-th.pdf.
+% =====================================================================
+\documentclass[thai]{specialproject}
+\usepackage{mwe}   % example-image-a (placeholder picture)
+
+% Another font from fonts/ (four files Name-Regular/-Bold/-Italic/-BoldItalic.ttf):
+% \reportfont[Scale=1.4]{THSarabunNew}
+
+\projecttitle{ระบบนับและจำแนกเซลล์จากภาพกล้องจุลทรรศน์}
+\addauthor{นายตัวอย่าง หนึ่ง}{รหัส 0001}
+\addauthor{นางสาวตัวอย่าง สอง}{รหัส 0002}
+\advisor{ดร.ชื่อ นามสกุล}
+\course{รหัสวิชา ชื่อวิชา}   % optional; or \statement{...} for your own cover wording
+\faculty{คณะ...}
+\university{มหาวิทยาลัย...}
+\academicyear{2569}
+
+\begin{document}
+\maketitle
+
+\frontmatter
+\begin{abstract}{การประมวลผลภาพ, การเรียนรู้เชิงลึก, INCORTX}
+เขียนบทคัดย่อเป็นย่อหน้าเดียว ประมาณ 200--300 คำ บอกปัญหา สิ่งที่ทำ ข้อมูลที่ใช้ ผลลัพธ์หลักพร้อมตัวเลข
+เช่น ``แบบจำลองที่เสนอได้ค่า F1 เท่ากับ 0.87 สูงกว่าวิธีพื้นฐาน 6 จุด'' และความหมายของผลลัพธ์
+\end{abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\chapter{บทนำ}
+\label{ch:intro}
+
+\section{ที่มาและความสำคัญ}
+ภาษาไทยไม่มีการเว้นวรรคระหว่างคำ XeLaTeX จึงต้องรู้ว่าตัดบรรทัดตรงไหนได้ ตัวเลือก \texttt{thai}
+ของ template เปิดการตัดคำภาษาไทยให้แล้ว ข้อความยาว ๆ จึงขึ้นบรรทัดใหม่ระหว่างคำได้เอง
+คำภาษาอังกฤษอย่าง Convolutional Neural Network หรือ IEEE ใช้ปนในประโยคได้ตามปกติ
+อ้างอิงงานวิจัยแบบนี้~\cite{example2024} และอ้างอิงชุดข้อมูลแบบนี้~\cite{dataset2023}
+
+\section{วัตถุประสงค์}
+\begin{enumerate}
+  \item เพื่อพัฒนาระบบนับเซลล์จากภาพกล้องจุลทรรศน์
+  \item เพื่อเปรียบเทียบความแม่นยำกับวิธีพื้นฐาน ดัง\cref{tab:th-results}
+\end{enumerate}
+
+\section{ตัวอย่างรูป ตาราง และสมการ}
+\Cref{fig:th-example} เป็นรูปตัวอย่าง ส่วน\cref{eq:th-f1} คือค่า F1
+\begin{equation}
+  F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+  \label{eq:th-f1}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{example-image-a}
+  \caption{รูปตัวอย่าง ใส่คำอธิบายใต้รูปเสมอ}
+  \label{fig:th-example}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{ผลการทดลอง ใส่คำอธิบายเหนือตาราง}
+  \label{tab:th-results}
+  \begin{tabular}{lcc}
+    \toprule
+    วิธี & ความแม่นยำ (\%) & F1 \\
+    \midrule
+    วิธีพื้นฐาน & 81.2 & 0.81 \\
+    วิธีที่เสนอ & \textbf{87.4} & \textbf{0.87} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,13 +1,30 @@
 # Special Project Report template (LaTeX)
 
-An English report template for a special project, senior project or small thesis: cover page, front matter,
+A report template, in English or Thai, for a special project, senior project or small thesis: cover page, front matter,
 five chapters, IEEE references and appendices. Free to use for any course or institution.
 
 - **[example-report.pdf](example-report.pdf)** — what `main.tex` builds as it is (the placeholder text of every chapter).
-  Rebuilt automatically by GitHub Actions on every push that changes a `.tex`, `.cls` or `.bib` file, together with the guide:
+  All three PDFs are rebuilt by GitHub Actions on every push that changes a `.tex`, `.cls` or `.bib` file:
   run `git pull` before you push again.
+- **[example-report-th.pdf](example-report-th.pdf)** — the same kind of report in Thai, built from `example-thai.tex`.
 - **[latex-guide.pdf](latex-guide.pdf)** — a 15-page LaTeX guide: text, lists, equations, figures, tables, code,
   pseudocode, references and common errors, each shown as code and result.
+
+## Language and font
+Pick one line at the top of `main.tex` (the others are there as comments):
+
+| Line | Language | Compiler | Font |
+|---|---|---|---|
+| `\documentclass{specialproject}` | English | pdfLaTeX (Overleaf's default) | Times |
+| `\documentclass[thai]{specialproject}` | Thai: Thai cover, headings, captions and references (บทที่, สารบัญ, รูปที่, ตารางที่, บรรณานุกรม) | **XeLaTeX** | TH Sarabun New from `fonts/` |
+| `\documentclass[xetex]{specialproject}` | English | **XeLaTeX** | Times, or any font below |
+
+With XeLaTeX, change the font in `main.tex`:
+- a font in `fonts/` (four files `Name-Regular.ttf`, `-Bold`, `-Italic`, `-BoldItalic`): `\reportfont{Name}`, or `\reportfont[Scale=1.4]{Name}` to enlarge a small Thai font;
+- a font installed on your computer: `\setmainfont{Cambria}` (Overleaf has its own font list).
+
+XeLaTeX on Overleaf: Menu → Compiler → XeLaTeX. Locally: `latexmk -xelatex main.tex`.
+`fonts/` holds TH Sarabun New under the GPL (see `fonts/README.md`); add only fonts whose licence lets you share them.
 
 ## Use on Overleaf
 1. Code → Download ZIP, then Overleaf → New Project → Upload Project (or Import from GitHub).
@@ -40,4 +57,6 @@ In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor
 | `appendices/b-contributions.tex` | What each author did (group projects; delete for a single author) |
 | `references.bib` | From Zotero or Google Scholar; every entry must be a real source |
 | `specialproject.cls` | Page layout |
+| `example-thai.tex` | A short report in Thai (XeLaTeX) |
+| `fonts/` | TH Sarabun New and its licence |
 | `latex-guide.tex` | Source of the LaTeX guide (not part of the report) |

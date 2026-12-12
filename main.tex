@@ -3,7 +3,20 @@
 %  Compile: pdfLaTeX + BibTeX (Overleaf default), or `latexmk -pdf main.tex`
 %  Follow your course's page limit; the suggested lengths in each chapter add up to about 20 pages.
 % =====================================================================
-\documentclass{specialproject}
+% ---- Language and font: keep ONE \documentclass line ------------------------------
+\documentclass{specialproject}            % English · pdfLaTeX (Overleaf's default) · Times
+% \documentclass[thai]{specialproject}    % Thai · XeLaTeX · TH Sarabun New from fonts/ · Thai headings
+%                                         %   (Overleaf: Menu -> Compiler -> XeLaTeX; locally: latexmk -xelatex main.tex)
+% \documentclass[xetex]{specialproject}   % English · XeLaTeX · Times, and any other font below
+%
+% Another font (XeLaTeX only, i.e. with [thai] or [xetex]):
+%   from fonts/   put Name-Regular.ttf, Name-Bold.ttf, Name-Italic.ttf, Name-BoldItalic.ttf there, then
+% \reportfont{THSarabunNew}               % the font in fonts/ (the thai option's default)
+% \reportfont[Scale=1.4]{THSarabunNew}    % [Scale=...] makes a small Thai font match 12pt text
+%   installed on the computer (not on Overleaf, which has its own fonts):
+% \setmainfont{Cambria}
+% See example-thai.tex for a whole report in Thai.
+% ------------------------------------------------------------------------------------
 
 \projecttitle{Your Project Title in English}
 \addauthor{Author One}{ID 0001}   % one line per author
