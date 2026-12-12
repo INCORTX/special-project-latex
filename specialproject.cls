@@ -1,4 +1,4 @@
-%% specialproject.cls — Special Project report (English), 05696704 Advanced Project
+%% specialproject.cls — Special project / thesis-style report (English). Free to use for any course or institution.
 %% Compiles with pdfLaTeX (Overleaf default). Edit freely.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{specialproject}[2026/12/09 Special Project report]
@@ -59,16 +59,16 @@
 \newcommand{\advisor}[1]{\renewcommand{\@advisor}{#1}}
 \newcommand{\@program}{}   % optional; leave empty to omit
 \newcommand{\program}[1]{\renewcommand{\@program}{#1}}
-\newcommand{\@faculty}{School of Science}
+\newcommand{\@faculty}{Faculty Name}
 \newcommand{\faculty}[1]{\renewcommand{\@faculty}{#1}}
-\newcommand{\@university}{King Mongkut's Institute of Technology Ladkrabang}
+\newcommand{\@university}{University Name}
 \newcommand{\university}[1]{\renewcommand{\@university}{#1}}
-\newcommand{\@course}{05696704 Advanced Project}
+\newcommand{\@course}{}   % optional; leave empty to omit the course line
 \newcommand{\course}[1]{\renewcommand{\@course}{#1}}
 \newcommand{\@academicyear}{2026}
 \newcommand{\academicyear}[1]{\renewcommand{\@academicyear}{#1}}
 
-% Authors: call \addauthor{Name Surname}{Student ID} once per member (4--5 members)
+% Authors: call \addauthor{Name Surname}{Student ID} once per author (one or more)
 \newcommand{\@authorlist}{}
 \newcommand{\addauthor}[2]{%
   \g@addto@macro\@authorlist{#1 & #2 \\}}
@@ -84,8 +84,12 @@
     \vfill
     {\large Advisor: \@advisor\par}
     \vfill
-    A Special Project Report Submitted in Partial Fulfillment of\\
-    the Requirements for the Course \@course\\
+    \if\relax\detokenize\expandafter{\@course}\relax
+      A Special Project Report\\
+    \else
+      A Special Project Report Submitted in Partial Fulfillment of\\
+      the Requirements for the Course \@course\\
+    \fi
     \if\relax\detokenize\expandafter{\@program}\relax\else\@program\\\fi
     \@faculty\\
     \@university\\

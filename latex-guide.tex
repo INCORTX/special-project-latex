@@ -1,5 +1,5 @@
 % =====================================================================
-%  LaTeX Guide for the Special Project Report — 05696704 Advanced Project
+%  LaTeX Guide for the Special Project Report template
 %  Compile this file like main.tex. Every example shows the CODE, then the RESULT.
 % =====================================================================
 \documentclass{specialproject}
@@ -12,8 +12,6 @@
 \pagenumbering{arabic}
 \begin{center}
   {\LARGE\bfseries LaTeX Guide for the Special Project Report\par}
-  \vspace{0.5em}
-  05696704 Advanced Project
 \end{center}
 \tableofcontents
 
@@ -22,9 +20,9 @@
 
 \section{Files}
 \begin{itemize}
-  \item \texttt{main.tex} --- title, members, advisor; it \verb|\input|s every chapter.
+  \item \texttt{main.tex} --- title, authors, advisor; it \verb|\input|s every chapter.
   \item \texttt{chapters/ch1-introduction.tex} \ldots{} \texttt{ch5-conclusion.tex} --- one file per chapter.
-        Each member can edit a different file, so Git merges rarely conflict.
+        Each author can edit a different file, so Git merges rarely conflict.
   \item \texttt{references.bib} --- every reference, in BibTeX format.
   \item \texttt{figures/} --- images (PDF or PNG; JPG for photos).
   \item \texttt{specialproject.cls} --- the page layout. Change it only if you must.
