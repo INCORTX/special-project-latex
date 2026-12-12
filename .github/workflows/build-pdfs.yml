@@ -1,0 +1,43 @@
+name: Build PDFs
+
+# Rebuilds example-report.pdf (from main.tex) and latex-guide.pdf whenever the LaTeX sources change, and commits them
+# back, so the PDFs in the repository always match the template. The commit is made with the job's token, which does
+# not start this workflow again. SOURCE_DATE_EPOCH = the commit time, so an unchanged source gives identical bytes and
+# no new commit.
+on:
+  push:
+    branches: [main]
+    paths: ['**.tex', '**.cls', '**.bib', '.github/workflows/build-pdfs.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdfs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix the build time to the commit time
+        run: |
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+          echo "FORCE_SOURCE_DATE=1" >> "$GITHUB_ENV"
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            main.tex
+            latex-guide.tex
+          latexmk_use_lualatex: false
+      - name: Commit the PDFs if they changed
+        run: |
+          mv main.pdf example-report.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add example-report.pdf latex-guide.pdf
+          if git diff --cached --quiet; then echo "PDFs unchanged"; exit 0; fi
+          git commit -m "Rebuild example-report.pdf and latex-guide.pdf"
+          git push

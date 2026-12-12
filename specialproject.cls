@@ -65,6 +65,10 @@
 \newcommand{\university}[1]{\renewcommand{\@university}{#1}}
 \newcommand{\@course}{}   % optional; leave empty to omit the course line
 \newcommand{\course}[1]{\renewcommand{\@course}{#1}}
+% Cover statement: the line(s) above the faculty. Set your own with \statement{...} (use \\ for a line break).
+% Not set: "A Special Project Report", plus "Submitted in Partial Fulfillment ... the Course <\course>" when \course is set.
+\newcommand{\@statement}{}
+\newcommand{\statement}[1]{\renewcommand{\@statement}{#1}}
 \newcommand{\@academicyear}{2026}
 \newcommand{\academicyear}[1]{\renewcommand{\@academicyear}{#1}}
 
@@ -84,11 +88,15 @@
     \vfill
     {\large Advisor: \@advisor\par}
     \vfill
-    \if\relax\detokenize\expandafter{\@course}\relax
-      A Special Project Report\\
+    \if\relax\detokenize\expandafter{\@statement}\relax
+      \if\relax\detokenize\expandafter{\@course}\relax
+        A Special Project Report\\
+      \else
+        A Special Project Report Submitted in Partial Fulfillment of\\
+        the Requirements for the Course \@course\\
+      \fi
     \else
-      A Special Project Report Submitted in Partial Fulfillment of\\
-      the Requirements for the Course \@course\\
+      \@statement\\
     \fi
     \if\relax\detokenize\expandafter{\@program}\relax\else\@program\\\fi
     \@faculty\\

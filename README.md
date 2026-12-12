@@ -4,6 +4,8 @@ An English report template for a special project, senior project or small thesis
 five chapters, IEEE references and appendices. Free to use for any course or institution.
 
 - **[example-report.pdf](example-report.pdf)** — what `main.tex` builds as it is (the placeholder text of every chapter).
+  Rebuilt automatically by GitHub Actions on every push that changes a `.tex`, `.cls` or `.bib` file, together with the guide:
+  run `git pull` before you push again.
 - **[latex-guide.pdf](latex-guide.pdf)** — a 15-page LaTeX guide: text, lists, equations, figures, tables, code,
   pseudocode, references and common errors, each shown as code and result.
 
@@ -23,8 +25,10 @@ Terminal: `latexmk -pdf main.tex`.
 
 ## Fill in
 In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor`, `\faculty`, `\university`,
-`\academicyear`, and optionally `\course` (adds "Submitted in Partial Fulfillment of the Requirements for the Course …"
-to the cover) and `\program`.
+`\academicyear`, and optionally:
+- `\course{…}` — the cover then reads "A Special Project Report Submitted in Partial Fulfillment of the Requirements for the Course …"
+- `\statement{…}` — your own cover wording instead (any text; `\\` breaks the line), e.g. a senior project or degree statement
+- `\program{…}` — a program line above the faculty
 
 ## Files
 | File | What |
