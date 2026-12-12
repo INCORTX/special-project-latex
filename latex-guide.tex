@@ -3,7 +3,8 @@
 %  Compile this file like main.tex. Every example shows the CODE, then the RESULT.
 % =====================================================================
 \documentclass{specialproject}
-\usepackage{mwe}   % provides example-image-a, example-image-b (placeholders)
+\usepackage{mwe}
+\usepackage{float}   % [H]: keep each Result right under its code (in this guide only; in a report use [htbp])   % provides example-image-a, example-image-b (placeholders)
 
 \lstdefinestyle{latexsrc}{language=[LaTeX]TeX, numbers=none, backgroundcolor=\color{gray!8}}
 \newcommand{\result}{\par\noindent\textbf{Result:}\par}
@@ -58,6 +59,49 @@ Do not go deeper than \verb|\subsection|. If you need more levels, split the sec
 \result \emph{emphasis}, \textbf{bold}, \texttt{code}, ``quotes'', 50\% accuracy, R\&D, en--dash for ranges 3--5, em---dash.
 
 Special characters that need a backslash: \verb|\% \& \$ \# \_ \{ \}|.
+
+\section{Text Size}
+Size commands are relative to the report's text size, so they keep working when the report changes to
+11pt or to Thai. Wrap the text in braces, or the size runs on to the end of the document.
+\begin{lstlisting}[style=latexsrc]
+normal {\small smaller} normal {\large larger} normal
+
+\begin{small}
+A whole paragraph in the smaller size.
+\end{small}
+\end{lstlisting}
+\result normal {\small smaller} normal {\large larger} normal
+
+\begin{small}
+A whole paragraph in the smaller size.
+\end{small}
+
+\medskip
+\noindent From small to large:
+{\tiny tiny} {\scriptsize scriptsize} {\footnotesize footnotesize} {\small small}
+{\normalsize normalsize} {\large large} {\Large Large} {\LARGE LARGE}
+\par\noindent{\huge huge} {\Huge Huge}
+
+\medskip
+\noindent An exact size, when a rule asks for one (second number = line spacing, about 1.2 times the size):
+\begin{lstlisting}[style=latexsrc]
+{\fontsize{14pt}{17pt}\selectfont Fourteen points.}
+\end{lstlisting}
+\result {\fontsize{14pt}{17pt}\selectfont Fourteen points.}
+
+\medskip
+\begin{itemize}
+  \item A whole table in a smaller size: put \verb|\small| after \verb|\caption| inside the
+        \texttt{table} environment.
+  \item The size of the whole report is set once in \texttt{main.tex} (10pt, 11pt or 12pt, or any other
+        size with \verb|\fontsizeto|):
+\begin{lstlisting}[style=latexsrc]
+\documentclass[11pt]{specialproject}
+\fontsizeto{13pt}
+\end{lstlisting}
+  \item \texttt{specialproject.cls} sets the size of captions and chapter headings.
+        Change them there, not one by one.
+\end{itemize}
 
 \section{Lists}
 \begin{lstlisting}[style=latexsrc]
@@ -155,7 +199,7 @@ The loss $L$ decreases as $n \to \infty$.
 As shown in \cref{fig:pipeline}, ...
 \end{lstlisting}
 \result
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\linewidth]{example-image-a}
   \caption{Overview of the proposed pipeline.}
@@ -189,7 +233,7 @@ Rules:
 \end{figure}
 \end{lstlisting}
 \result
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}{0.4\linewidth}
     \includegraphics[width=\linewidth]{example-image-a}
@@ -204,8 +248,76 @@ Rules:
 \Cref{fig:input} shows the input and \cref{fig:output} the output.
 
 \section{Diagrams}
-Draw diagrams in draw.io, PowerPoint or Figma and export as PDF, or draw them in TikZ
-(see \texttt{chapters/ch3-methodology.tex} in the template for an example).
+Two ways: draw in draw.io, PowerPoint or Figma, export as PDF and include it like a picture; or draw it in
+\LaTeX{} with TikZ, which keeps the same font and is easy to change. A pipeline (boxes placed
+\verb|right=of| each other, joined by arrows):
+\begin{lstlisting}[style=latexsrc]
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=6mm, >={Stealth},
+      box/.style={draw, rounded corners, minimum height=9mm, align=center, font=\small}]
+    \node[box]                 (data)  {Images};
+    \node[box, right=of data]  (pre)   {Resize and\\normalise};
+    \node[box, right=of pre]   (model) {CNN};
+    \node[box, right=of model] (out)   {Class\\label};
+    \draw[->] (data) -- (pre);
+    \draw[->] (pre) -- (model);
+    \draw[->] (model) -- (out);
+  \end{tikzpicture}
+  \caption{Pipeline of the proposed method.}
+  \label{fig:pipeline}
+\end{figure}
+\end{lstlisting}
+\result
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=6mm, >={Stealth},
+      box/.style={draw, rounded corners, minimum height=9mm, align=center, font=\small}]
+    \node[box]                 (data)  {Images};
+    \node[box, right=of data]  (pre)   {Resize and\\normalise};
+    \node[box, right=of pre]   (model) {CNN};
+    \node[box, right=of model] (out)   {Class\\label};
+    \draw[->] (data) -- (pre);
+    \draw[->] (pre) -- (model);
+    \draw[->] (model) -- (out);
+  \end{tikzpicture}
+  \caption{Pipeline of the proposed method.}
+  \label{fig:pipeline}
+\end{figure}
+
+\noindent A flowchart with a decision (\verb|diamond|) and labelled arrows:
+\begin{lstlisting}[style=latexsrc]
+\begin{tikzpicture}[node distance=7mm, >={Stealth}, font=\small,
+    action/.style={draw, rounded corners, minimum width=26mm, minimum height=8mm},
+    test/.style={draw, diamond, aspect=2.2, inner sep=1pt}]
+  \node[action]                  (train) {Train one epoch};
+  \node[test, below=of train]  (ok)    {Val.\ loss lower?};
+  \node[action, below=of ok]     (save)  {Save the model};
+  \node[action, right=12mm of ok] (stop) {Stop early};
+  \draw[->] (train) -- (ok);
+  \draw[->] (ok) -- node[left] {yes} (save);
+  \draw[->] (ok) -- node[above] {no} (stop);
+  \draw[->] (save.west) -- ++(-8mm,0) |- (train.west);
+\end{tikzpicture}
+\end{lstlisting}
+\result
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm, >={Stealth}, font=\small,
+    action/.style={draw, rounded corners, minimum width=26mm, minimum height=8mm},
+    test/.style={draw, diamond, aspect=2.2, inner sep=1pt}]
+  \node[action]                  (train) {Train one epoch};
+  \node[test, below=of train]  (ok)    {Val.\ loss lower?};
+  \node[action, below=of ok]     (save)  {Save the model};
+  \node[action, right=12mm of ok] (stop) {Stop early};
+  \draw[->] (train) -- (ok);
+  \draw[->] (ok) -- node[left] {yes} (save);
+  \draw[->] (ok) -- node[above] {no} (stop);
+  \draw[->] (save.west) -- ++(-8mm,0) |- (train.west);
+\end{tikzpicture}
+\end{center}
+Keep diagrams simple: one idea each, the same box style throughout, and a caption that says what the
+reader should see. \texttt{chapters/ch3-methodology.tex} has another example.
 
 % ---------------------------------------------------------------------
 \chapter{Tables}
@@ -297,6 +409,9 @@ Written as:
 \end{lstlisting}
 
 \section{Pseudocode}
+Pseudocode goes in an \texttt{algorithm} float (caption, label) with \texttt{algorithmic} inside;
+\verb|[1]| numbers every line. Write steps in words and maths, not in a programming language.
+\begin{lstlisting}[style=latexsrc]
 \begin{algorithm}[htbp]
   \caption{Patch-based classification.}\label{alg:patch}
   \begin{algorithmic}[1]
@@ -310,7 +425,70 @@ Written as:
     \State \Return $\hat{y}$
   \end{algorithmic}
 \end{algorithm}
-The source of \cref{alg:patch} is in \texttt{latex-guide.tex}.
+\end{lstlisting}
+\result
+\begin{algorithm}[H]
+  \caption{Patch-based classification.}\label{alg:patch}
+  \begin{algorithmic}[1]
+    \Require image $I$, patch size $p$, model $f$
+    \Ensure predicted label $\hat{y}$
+    \State split $I$ into patches $\{P_1,\dots,P_k\}$ of size $p \times p$
+    \For{$j = 1$ \textbf{to} $k$}
+      \State $s_j \gets f(P_j)$
+    \EndFor
+    \State $\hat{y} \gets \arg\max_c \frac{1}{k}\sum_{j} s_{j,c}$
+    \State \Return $\hat{y}$
+  \end{algorithmic}
+\end{algorithm}
+
+\noindent Other blocks:
+\begin{itemize}
+  \item \verb|\If{...}|, \verb|\ElsIf{...}|, \verb|\Else|, \verb|\EndIf|
+  \item \verb|\While{...}| \ldots{} \verb|\EndWhile|, and \verb|\Repeat| \ldots{} \verb|\Until{...}|
+  \item \verb|\Function{Name}{args}| \ldots{} \verb|\EndFunction|, called with \verb|\Call{Name}{args}|
+  \item \verb|\Comment{...}| at the end of a line
+\end{itemize}
+\begin{lstlisting}[style=latexsrc]
+\begin{algorithm}[htbp]
+  \caption{Training with early stopping.}\label{alg:early}
+  \begin{algorithmic}[1]
+    \Function{Train}{model $f$, patience $q$}
+      \State $best \gets \infty$; $wait \gets 0$
+      \While{$wait < q$}
+        \State \Call{TrainOneEpoch}{$f$}
+        \State $\ell \gets$ \Call{ValidationLoss}{$f$}
+        \If{$\ell < best$}
+          \State $best \gets \ell$; $wait \gets 0$ \Comment{new best}
+        \Else
+          \State $wait \gets wait + 1$
+        \EndIf
+      \EndWhile
+      \State \Return $f$
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+\end{lstlisting}
+\result
+\begin{algorithm}[H]
+  \caption{Training with early stopping.}\label{alg:early}
+  \begin{algorithmic}[1]
+    \Function{Train}{model $f$, patience $q$}
+      \State $best \gets \infty$; $wait \gets 0$
+      \While{$wait < q$}
+        \State \Call{TrainOneEpoch}{$f$}
+        \State $\ell \gets$ \Call{ValidationLoss}{$f$}
+        \If{$\ell < best$}
+          \State $best \gets \ell$; $wait \gets 0$ \Comment{new best}
+        \Else
+          \State $wait \gets wait + 1$
+        \EndIf
+      \EndWhile
+      \State \Return $f$
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+Refer to them in the text: \cref{alg:patch} splits the image; \cref{alg:early} stops training when the
+validation loss stops improving.
 
 % ---------------------------------------------------------------------
 \chapter{Cross-references and Citations}

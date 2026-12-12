@@ -7,7 +7,7 @@ five chapters, IEEE references and appendices. Free to use for any course or ins
   All three PDFs are rebuilt by GitHub Actions on every push that changes a `.tex`, `.cls` or `.bib` file:
   run `git pull` before you push again.
 - **[example-report-th.pdf](example-report-th.pdf)** — the same kind of report in Thai, built from `example-thai.tex`.
-- **[latex-guide.pdf](latex-guide.pdf)** — a 15-page LaTeX guide: text, lists, equations, figures, tables, code,
+- **[latex-guide.pdf](latex-guide.pdf)** — a LaTeX guide: text, text size, lists, equations, figures, TikZ diagrams, tables, code,
   pseudocode, references and common errors, each shown as code and result.
 
 ## Language and font

@@ -57,6 +57,7 @@
 \RequirePackage{amsmath}
 \RequirePackage{xcolor}
 \RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}   % right=of, -{Stealth}, diamond
 \RequirePackage{pgfgantt}
 \RequirePackage{subcaption}          % sub-figures (a), (b)
 \RequirePackage{multirow}            % cells spanning rows
