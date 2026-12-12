@@ -12,5 +12,5 @@
 
 # local build of main.tex (the published copy is example-report.pdf, built by GitHub Actions)
 main.pdf
-example-thai.pdf
+main-th.pdf
 *.xdv

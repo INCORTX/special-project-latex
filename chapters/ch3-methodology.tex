@@ -88,6 +88,19 @@ used only for the final result.
   \end{algorithmic}
 \end{algorithm}
 
+\Cref{lst:count} shows the core of the implementation. Put only short, important code in the
+report; the full code goes in a repository.
+\begin{lstlisting}[language=Python, caption={Counting cells in one image.}, label={lst:count}]
+import cv2
+
+def count_cells(path):
+    image = cv2.imread(path)                 # read the image
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    _, mask = cv2.threshold(gray, 0, 255, cv2.THRESH_OTSU)
+    n, _ = cv2.connectedComponents(mask)     # count connected pixel groups
+    return n - 1                             # do not count the background
+\end{lstlisting}
+
 \section{Experimental Setup}
 % Hardware (e.g. Google Colab T4), libraries and versions, hyperparameters, random seeds.
 

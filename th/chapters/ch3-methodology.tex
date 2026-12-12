@@ -1,0 +1,107 @@
+% =====================================================================
+% บทที่ 3 — วิธีการดำเนินงาน           ความยาวที่แนะนำ: 4--5 หน้า
+% ทดสอบ: คนอื่นอ่านบทนี้บทเดียวแล้วทำซ้ำงานได้หรือไม่
+% =====================================================================
+\chapter{วิธีการดำเนินงาน}
+\label{ch:method}
+
+\section{ภาพรวม}
+% รูปเดียวของขั้นตอนทั้งหมด วาดด้วย TikZ, draw.io หรือเครื่องมือใดก็ได้แล้วส่งออกเป็น PDF
+\Cref{fig:overview} แสดงสี่ขั้นตอนของวิธีที่เสนอ หัวข้อถัดไปอธิบายทีละขั้นตอน
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.6cm, every node/.style={draw, rounded corners,
+      minimum height=0.9cm, align=center, font=\small}]
+    \node (a) {ชุดข้อมูล};
+    \node (b) [right=of a] {การเตรียม\\ข้อมูล};
+    \node (c) [right=of b] {แบบจำลอง};
+    \node (d) [right=of c] {การประเมินผล};
+    \draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+  \end{tikzpicture}
+  \caption{ภาพรวมของวิธีที่เสนอ}
+  \label{fig:overview}
+\end{figure}
+
+\section{ชุดข้อมูล}
+% แหล่งที่มาและสัญญาอนุญาต ขนาด คลาสหรือตัวแปร ค่าสถิติ และตัวอย่างหนึ่งตัวอย่าง
+\begin{table}[htbp]
+  \centering
+  \caption{สรุปชุดข้อมูล}
+  \label{tab:dataset}
+  \begin{tabular}{lr}
+    \toprule
+    คุณสมบัติ & ค่า \\
+    \midrule
+    แหล่งที่มา & \cite{dataset2023} \\
+    จำนวนตัวอย่าง & \ldots \\
+    จำนวนคลาส & \ldots \\
+    สัญญาอนุญาต & \ldots \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{การเตรียมข้อมูล}
+% การทำความสะอาดข้อมูล การแปลงข้อมูล และการแบ่งชุดฝึก/ตรวจสอบ/ทดสอบ ป้องกันข้อมูลรั่วไหลอย่างไร
+% แผนภาพช่วยให้เห็นการแบ่งข้อมูลชัดขึ้น วาดด้วย TikZ (ด้านล่าง) หรือเครื่องมืออื่น latex-guide.pdf มีตัวอย่างเพิ่ม
+แบ่งข้อมูลเพียงครั้งเดียวก่อนเริ่มเตรียมข้อมูล ดัง\cref{fig:split} ชุดทดสอบใช้เฉพาะตอนรายงานผลสุดท้าย
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=5mm and 8mm, >={Stealth}, font=\small,
+      box/.style={draw, rounded corners, text width=30mm, minimum height=8mm, align=center}]
+    \node[box]                            (all)   {ข้อมูลทั้งหมด};
+    \node[box, right=of all, yshift=11mm] (train) {ชุดฝึก (70\%)};
+    \node[box, right=of all]              (val)   {ชุดตรวจสอบ (15\%)};
+    \node[box, right=of all, yshift=-11mm](test)  {ชุดทดสอบ (15\%)};
+    \draw[->] (all.east) -- (train.west);
+    \draw[->] (all.east) -- (val.west);
+    \draw[->] (all.east) -- (test.west);
+    \node[right=4mm of train, align=left, font=\footnotesize] {ใช้ฝึกแบบจำลอง};
+    \node[right=4mm of val,   align=left, font=\footnotesize] {ใช้เลือกค่าพารามิเตอร์};
+    \node[right=4mm of test,  align=left, font=\footnotesize] {ใช้รายงานผลครั้งเดียวตอนท้าย};
+  \end{tikzpicture}
+  \caption{การแบ่งข้อมูลเป็นชุดฝึก ชุดตรวจสอบ และชุดทดสอบ}
+  \label{fig:split}
+\end{figure}
+
+\section{วิธีที่เสนอ}
+% วิธีพื้นฐานที่ใช้เปรียบเทียบ แล้วจึงวิธีที่เสนอ รหัสเทียมช่วยเมื่อลำดับขั้นตอนสำคัญ
+% เขียนเป็นคำอธิบายและสมการ ไม่ใช่ภาษาโปรแกรม (ดู latex-guide.pdf)
+\Cref{alg:method} สรุปขั้นตอนการฝึกแบบจำลอง
+\begin{algorithm}[htbp]
+  \caption{การฝึกแบบจำลองที่เสนอ}
+  \label{alg:method}
+  \begin{algorithmic}[1]
+    \Require ชุดฝึก $D_{\mathrm{train}}$ ชุดตรวจสอบ $D_{\mathrm{val}}$ จำนวนรอบ $E$
+    \Ensure แบบจำลองที่ฝึกแล้ว $f^{*}$
+    \State กำหนดค่าเริ่มต้นของแบบจำลอง $f$ และ $best \gets 0$
+    \For{$e = 1$ \textbf{to} $E$}
+      \ForAll{ชุดข้อมูลย่อย $(x, y) \in D_{\mathrm{train}}$}
+        \State ปรับ $f$ ให้ค่าความสูญเสีย $\mathcal{L}(f(x), y)$ ลดลง
+      \EndFor
+      \State $s \gets$ ค่า F1 ของ $f$ บน $D_{\mathrm{val}}$
+      \If{$s > best$}
+        \State $best \gets s$ และ $f^{*} \gets f$ \Comment{เก็บแบบจำลองที่ดีที่สุด}
+      \EndIf
+    \EndFor
+    \State \Return $f^{*}$
+  \end{algorithmic}
+\end{algorithm}
+
+\Cref{lst:count} แสดงส่วนหลักของโปรแกรม ในรายงานใส่เฉพาะโค้ดที่สั้นและสำคัญ
+ส่วนโค้ดทั้งหมดเก็บไว้ใน repository
+\begin{lstlisting}[language=Python, caption={นับเซลล์จากภาพหนึ่งภาพ}, label={lst:count}]
+import cv2
+
+def count_cells(path):
+    image = cv2.imread(path)                 # อ่านภาพ
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    _, mask = cv2.threshold(gray, 0, 255, cv2.THRESH_OTSU)
+    n, _ = cv2.connectedComponents(mask)     # นับกลุ่มพิกเซลที่ติดกัน
+    return n - 1                             # ไม่นับพื้นหลัง
+\end{lstlisting}
+
+\section{การตั้งค่าการทดลอง}
+% ฮาร์ดแวร์ (เช่น Google Colab T4) ไลบรารีและเวอร์ชัน ค่าไฮเปอร์พารามิเตอร์ และ random seed
+
+\section{ตัวชี้วัด}
+% ใช้ตัวชี้วัดใด และทำไมจึงเหมาะกับปัญหานี้ (เช่น F1 สำหรับข้อมูลที่คลาสไม่สมดุล)

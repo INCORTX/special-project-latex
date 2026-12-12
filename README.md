@@ -5,7 +5,7 @@ five chapters, IEEE references and appendices. Free to use for any course or ins
 
 - **[example-report.pdf](example-report.pdf)** — what `main.tex` builds as it is (the placeholder text of every chapter).
   After changing the template, rebuild all three with `./build-pdfs.sh` and commit them with the change.
-- **[example-report-th.pdf](example-report-th.pdf)** — the same kind of report in Thai, built from `example-thai.tex`.
+- **[example-report-th.pdf](example-report-th.pdf)** — the same report in Thai, built from `main-th.tex` and `th/` (chapter for chapter the same as the English one).
 - **[latex-guide.pdf](latex-guide.pdf)** — a LaTeX guide: writing in Thai, text, text size, lists, equations, picture formats (use vector), charts from Python, TikZ diagrams, tables, code,
   pseudocode, references, getting and cleaning BibTeX entries, and common errors, each shown as code and result.
 
@@ -58,7 +58,7 @@ In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor
 | `appendices/b-contributions.tex` | What each author did (group projects; delete for a single author) |
 | `references.bib` | From Zotero or Google Scholar; every entry must be a real source |
 | `specialproject.cls` | Page layout |
-| `example-thai.tex` | A short report in Thai |
+| `main-th.tex`, `th/` | The same report in Thai: every chapter, figure, table and label matches `main.tex` |
 | `latexmkrc` | Makes Overleaf and latexmk build with XeLaTeX |
 | `build-pdfs.sh` | Rebuilds the three PDFs in this folder |
 | `fonts/` | TH Sarabun New and its licence |

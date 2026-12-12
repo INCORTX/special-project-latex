@@ -62,8 +62,8 @@ The \texttt{thai} option
   \item names floats \thaisample{รูปที่ ตารางที่ อัลกอริทึมที่}, so \verb|\cref{fig:x}| gives \thaisample{รูปที่ 2.1};
   \item turns \verb|\Require|/\verb|\Ensure| in pseudocode into \thaisample{ข้อมูลเข้า:/ผลลัพธ์:}.
 \end{itemize}
-\texttt{example-thai.tex} is a whole short report in Thai with figures, tables, an equation,
-pseudocode and citations: copy from it.
+\texttt{main-th.tex} (chapters in \texttt{th/}) is the same report as \texttt{main.tex}, chapter for chapter,
+in Thai: start from it to write in Thai.
 
 \section{Thai and English Together}
 Type English words straight into Thai text; they use the same font. Put a space before and after
@@ -83,7 +83,7 @@ Equations, code and numbers stay as they are in English.
 Code boxes and \verb|\texttt| use a typewriter font that has no Thai letters. With the \texttt{thai}
 option, Thai characters in code switch to TH Sarabun New by themselves, so Thai comments in
 \texttt{lstlisting} just work; the rest of the code keeps its typewriter font and alignment.
-\texttt{example-thai.tex} has a Python listing with Thai comments.
+\texttt{th/chapters/ch3-methodology.tex} has a Python listing with Thai comments.
 
 \section{Line Breaks in Thai}
 XeLaTeX finds Thai word boundaries with a dictionary. It is right almost always; when a line breaks

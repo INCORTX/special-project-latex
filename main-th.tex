@@ -1,0 +1,59 @@
+% =====================================================================
+%  แม่แบบรายงานโครงงานพิเศษ — ฉบับภาษาไทย (คู่กับ main.tex ฉบับภาษาอังกฤษ ทุกบทตรงกัน)
+%  Compile: XeLaTeX + BibTeX. latexmkrc เลือก XeLaTeX ให้ Overleaf และ latexmk แล้ว
+%    Overleaf: ตั้ง Main document เป็นไฟล์นี้ แล้วกด Recompile      ในเครื่อง: latexmk main-th.tex
+%  ทำตามจำนวนหน้าที่วิชากำหนด ความยาวที่แนะนำในแต่ละบทรวมกันประมาณ 20 หน้า
+% =====================================================================
+% ---- ภาษาและฟอนต์ -------------------------------------------------------------
+\documentclass[thai]{specialproject}      % ไทย · TH Sarabun New จาก fonts/ · หน้าปก หัวข้อ และป้ายกำกับเป็นภาษาไทย
+%
+% ฟอนต์อื่น (หลัง \documentclass):
+%   จาก fonts/   ใส่ไฟล์ Name-Regular.ttf, Name-Bold.ttf, Name-Italic.ttf, Name-BoldItalic.ttf แล้วเขียน
+% \reportfont[Scale=1.4]{THSarabunNew}    % Scale ขยายฟอนต์ไทยที่ตัวเล็ก (ตัวเลือก thai ใช้ 1.4)
+%   ฟอนต์ที่ติดตั้งในเครื่อง (Overleaf มีรายการฟอนต์ของตัวเอง):
+% \setmainfont{Thonburi}
+%
+% ขนาดตัวอักษร (ถ้าไม่ตั้งเป็น 12pt คูณ 1.4 สำหรับฟอนต์ไทย):
+%   \documentclass[thai,11pt]{specialproject}     % 10pt, 11pt หรือ 12pt
+% \fontsizeto{13pt}                              % ขนาดอื่น ใส่หลัง \documentclass
+% -------------------------------------------------------------------------------
+
+\projecttitle{ชื่อโครงงานภาษาไทย}
+\addauthor{นายผู้เขียน หนึ่ง}{รหัส 0001}   % หนึ่งบรรทัดต่อผู้เขียนหนึ่งคน
+\addauthor{นางสาวผู้เขียน สอง}{รหัส 0002}
+\addauthor{นายผู้เขียน สาม}{รหัส 0003}
+\advisor{ดร.ชื่อ นามสกุล}
+% \course{รหัสวิชา ชื่อวิชา}           % ไม่บังคับ
+% \program{หลักสูตร...}               % ไม่บังคับ
+% \statement{ปริญญานิพนธ์นี้เป็นส่วนหนึ่งของการศึกษาตามหลักสูตร\\
+%   วิทยาศาสตรบัณฑิต}                  % ไม่บังคับ: เขียนข้อความหน้าปกเอง
+\faculty{คณะ...}
+\university{มหาวิทยาลัย...}
+\academicyear{2569}
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\input{th/frontmatter/abstract}
+\input{th/frontmatter/acknowledgements}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\input{th/chapters/ch1-introduction}
+\input{th/chapters/ch2-literature-review}
+\input{th/chapters/ch3-methodology}
+\input{th/chapters/ch4-results}
+\input{th/chapters/ch5-conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendix
+\input{th/appendices/a-ai-usage}
+\input{th/appendices/b-contributions}
+
+\end{document}
