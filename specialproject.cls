@@ -3,15 +3,24 @@
 %%   \documentclass{specialproject}          English, Times (TeX Gyre Termes)
 %%   \documentclass[thai]{specialproject}    Thai, TH Sarabun New from fonts/, Thai headings and labels
 %%   any font: \reportfont{Name} (files in fonts/) or \setmainfont{Name} (installed fonts)
+%%   text size: [10pt], [11pt], [12pt] (default), or any size with \fontsizeto{13pt} after \documentclass
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{specialproject}[2026/12/12 Special Project report]
 
 \newif\if@sp@thai
 \DeclareOption{thai}{\@sp@thaitrue}
 \DeclareOption{xetex}{}   % accepted for older main.tex files; XeLaTeX is always used now
+\newcommand{\sp@size}{12pt}
+\DeclareOption{10pt}{\renewcommand{\sp@size}{10pt}}
+\DeclareOption{11pt}{\renewcommand{\sp@size}{11pt}}
+\DeclareOption{12pt}{\renewcommand{\sp@size}{12pt}}
 \ProcessOptions\relax
 
-\LoadClass[12pt,a4paper,oneside]{report}
+\LoadClass[\sp@size,a4paper,oneside]{report}
+% Any other body size, e.g. 13pt or 14pt: \fontsizeto{13pt} in the preamble. Headings, captions and
+% footnotes scale with it (scrextend, from KOMA-Script, comes with TeX Live and Overleaf).
+\newcommand{\fontsizeto}[1]{\RequirePackage{scrextend}\changefontsizes{#1}}
+\@onlypreamble\fontsizeto
 \RequirePackage{iftex}
 
 % ---------- Page layout ----------

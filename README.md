@@ -22,6 +22,10 @@ Another font, after `\documentclass` in `main.tex`:
 - a font in `fonts/` (four files `Name-Regular.ttf`, `-Bold`, `-Italic`, `-BoldItalic`): `\reportfont{Name}`, or `\reportfont[Scale=1.4]{Name}` to enlarge a small Thai font;
 - a font installed on your computer: `\setmainfont{Cambria}` (Overleaf has its own font list).
 
+Text size: 12pt unless you change it. `\documentclass[11pt]{specialproject}` (10pt, 11pt or 12pt; combines with
+`thai`, e.g. `[thai,11pt]`), or any size with `\fontsizeto{13pt}` after `\documentclass`. TH Sarabun New is drawn
+small, so the `thai` option enlarges it 1.4 times (about 16–17pt); change that with `\reportfont[Scale=1.3]{THSarabunNew}`.
+
 `fonts/` holds TH Sarabun New under the GPL (see `fonts/README.md`); add only fonts whose licence lets you share them.
 
 ## Use on Overleaf
