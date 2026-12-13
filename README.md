@@ -53,7 +53,7 @@ In `main.tex`: `\projecttitle`, one `\addauthor{Name}{ID}` per author, `\advisor
 |---|---|
 | `main.tex` | Title page details; `\input`s every part below |
 | `chapters/ch1`–`ch5` | One file per chapter; each starts with a suggested length and what goes in it (the suggestions add up to about 20 pages — follow your course's limit) |
-| `frontmatter/abstract.tex` | Write it last |
+| `frontmatter/abstract.tex`, `th/frontmatter/abstract.tex` | English and Thai abstracts with keywords (`abstracten`, `abstractth`); both reports print both. Write them last |
 | `appendices/a-ai-usage.tex` | Every use of AI tools (recommended; keep it if your course or venue asks for it) |
 | `appendices/b-contributions.tex` | What each author did (group projects; delete for a single author) |
 | `references.bib` | From Zotero or Google Scholar; every entry must be a real source |

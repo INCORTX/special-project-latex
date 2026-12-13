@@ -57,6 +57,9 @@
   \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
     ItalicFont=*-italic, BoldItalicFont=*-bolditalic]   % TeX Gyre Termes = Times, found by file name (TeX Live, Overleaf)
 \fi
+% Thai text in any report (the Thai abstract of an English report): TH Sarabun New from fonts/, NFSS family spthai
+\newfontfamily\sp@thaifont{THSarabunNew}[NFSSFamily=spthai, Ligatures=TeX, Path=fonts/, Extension=.ttf, UprightFont=*-Regular,
+  BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Scale=1.4]
 \RequirePackage{setspace}
 \onehalfspacing
 \setlength{\parindent}{0.5in}
@@ -94,15 +97,11 @@
 \newcommand{\sp@submittedname}{A Special Project Report Submitted in Partial Fulfillment of\\
   the Requirements for the Course}
 \newcommand{\sp@yearname}{Academic Year}
-\newcommand{\sp@abstractname}{Abstract}
-\newcommand{\sp@keywordsname}{Keywords}
 \if@sp@thai
   \renewcommand{\sp@advisorname}{อาจารย์ที่ปรึกษา}
   \renewcommand{\sp@reportname}{รายงานโครงงานพิเศษ}
   \renewcommand{\sp@submittedname}{รายงานโครงงานพิเศษนี้เป็นส่วนหนึ่งของการศึกษา\\ตามหลักสูตรรายวิชา}
   \renewcommand{\sp@yearname}{ปีการศึกษา}
-  \renewcommand{\sp@abstractname}{บทคัดย่อ}
-  \renewcommand{\sp@keywordsname}{คำสำคัญ}
   \renewcommand{\contentsname}{สารบัญ}
   \renewcommand{\listfigurename}{สารบัญรูป}
   \renewcommand{\listtablename}{สารบัญตาราง}
@@ -196,10 +195,25 @@
 \newcommand{\frontmatter}{\clearpage\pagenumbering{roman}}
 \newcommand{\mainmatter}{\clearpage\pagenumbering{arabic}}
 
-% Abstract with keywords
-\renewenvironment{abstract}[1]
-  {\chapter*{\sp@abstractname}\addcontentsline{toc}{chapter}{\sp@abstractname}%
-   \newcommand{\@keywords}{#1}}
-  {\par\vspace{1em}\noindent\textbf{\sp@keywordsname:} \@keywords}
+% Abstracts in both languages, each with keywords, in either order:
+%   \begin{abstracten}{keyword one, keyword two}  ...  \end{abstracten}     English
+%   \begin{abstractth}{คำสำคัญหนึ่ง, คำสำคัญสอง}  ...  \end{abstractth}     Thai (TH Sarabun New in an English report too)
+%   \begin{abstract}{...}                                                    the report's own language
+% #1 heading, #2 contents entry, #3 "Keywords" word, #4 keywords
+\newcommand{\sp@abstract}[4]{\chapter*{#1}\addcontentsline{toc}{chapter}{#2}%
+  \def\sp@kwname{#3}\def\sp@kw{#4}}
+\newcommand{\sp@endabstract}{\par\vspace{1em}\noindent\textbf{\sp@kwname:} \sp@kw}
+\newenvironment{abstracten}[1]{\sp@abstract{Abstract}{Abstract}{Keywords}{#1}}{\sp@endabstract}
+\if@sp@thai
+  \newenvironment{abstractth}[1]{\sp@abstract{บทคัดย่อ}{บทคัดย่อ}{คำสำคัญ}{#1}}{\sp@endabstract}
+  \renewenvironment{abstract}[1]{\begin{abstractth}{#1}}{\end{abstractth}}
+\else
+  \newenvironment{abstractth}[1]
+    {\renewcommand{\rmdefault}{spthai}\normalfont
+     \XeTeXlinebreaklocale "th"\XeTeXlinebreakskip = 0pt plus 1pt
+     \sp@abstract{บทคัดย่อ}{\texorpdfstring{{\fontfamily{spthai}\selectfont บทคัดย่อ}}{บทคัดย่อ}}{คำสำคัญ}{#1}}
+    {\sp@endabstract}
+  \renewenvironment{abstract}[1]{\begin{abstracten}{#1}}{\end{abstracten}}
+\fi
 
 \endinput
